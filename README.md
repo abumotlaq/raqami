@@ -10,6 +10,7 @@ This is a graduation project built by a team of four. This repository contains b
 |---|---|
 | Osama Abdelwahab Abu Motlaq | Frontend developer |
 | Mousa Sameer Dababsh | Backend developer |
+| Yousef Harab | Backend developer |
 | Ahlam Ibrahim Saadat | UI/UX designer |
 
 ## Tech stack
