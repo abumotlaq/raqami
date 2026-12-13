@@ -23,7 +23,7 @@ This is a graduation project built by a team of four. This repository contains b
 - React Context with `useReducer` for auth and cart state
 
 **Backend (`server/`)**
-- Node.js and Express
+- Node.js and Express.js
 - TypeScript
 - Drizzle ORM with PostgreSQL (`pg`)
 - Zod for request validation
