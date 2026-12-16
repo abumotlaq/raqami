@@ -40,6 +40,15 @@ const dummyHash = bcrypt.hashSync("no-such-user", 10);
 
 export const authRouter = Router();
 
+const AUTH_COOKIE = "token";
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: "lax" as const,
+  secure: false, // set to true behind HTTPS in production
+  path: "/",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+};
+
 // POST /auth/register — create an account (UC-04).
 authRouter.post("/register", async (req, res) => {
   const body = parse(registerBody, req.body);
@@ -55,7 +64,9 @@ authRouter.post("/register", async (req, res) => {
     .returning();
   if (!user) throw errors.emailTaken();
 
-  res.status(201).json({ user: toUser(user), token: signAuthToken(user) });
+  const token = signAuthToken(user);
+  res.cookie(AUTH_COOKIE, token, cookieOptions);
+  res.status(201).json({ user: toUser(user), token });
 });
 
 // POST /auth/login — sign in (UC-05).
@@ -66,7 +77,9 @@ authRouter.post("/login", async (req, res) => {
   const passwordOk = await bcrypt.compare(body.password, user?.passwordHash ?? dummyHash);
   if (!user || !passwordOk) throw errors.invalidCredentials();
 
-  res.json({ user: toUser(user), token: signAuthToken(user) });
+  const token = signAuthToken(user);
+  res.cookie(AUTH_COOKIE, token, cookieOptions);
+  res.json({ user: toUser(user), token });
 });
 
 // POST /auth/logout — invalidate the token.
@@ -77,6 +90,7 @@ authRouter.post("/logout", requireAuth, async (req, res) => {
     .set({ tokenVersion: sql`${users.tokenVersion} + 1` })
     .where(eq(users.id, authOf(req).user.id));
 
+  res.clearCookie(AUTH_COOKIE, { ...cookieOptions, maxAge: undefined });
   res.status(204).end();
 });
 

@@ -16,7 +16,7 @@ import { productsRouter } from "./routes/products.js";
 export const app = express();
 
 app.disable("x-powered-by");
-app.use(cors({ origin: env.corsOrigin }));
+app.use(cors({ origin: env.corsOrigin, credentials: true }));
 app.use(express.json({ limit: "100kb" }));
 
 app.get("/health", async (_req, res) => {
