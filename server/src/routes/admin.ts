@@ -29,6 +29,15 @@ const productBody = z.object({
   imageUrl: z.url({ protocol: /^https?$/, error: "رابط الصورة غير صالح." }),
   isActive: z.boolean("القيمة يجب أن تكون true أو false.").optional(),
 });
+// Only these file types can be sold. Anything else is rejected.
+const ALLOWED_EXTENSIONS = new Set([".pdf", ".zip", ".txt", ".png", ".jpg", ".jpeg"]);
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/zip",
+  "text/plain",
+  "image/png",
+  "image/jpeg",
+]);
 
 // Product files are saved under a random name in the private storage folder.
 const upload = multer({
@@ -40,8 +49,16 @@ const upload = multer({
     },
   }),
   limits: { fileSize: env.maxUploadBytes, files: 1 },
+  fileFilter: (_req, file, done) => {
+  const extension = path.extname(file.originalname).toLowerCase();
+  if (!ALLOWED_EXTENSIONS.has(extension) || !ALLOWED_MIME_TYPES.has(file.mimetype)) {
+    return done(errors.validation({ file: ["نوع الملف غير مسموح."] }));
+  }
+  done(null, true);
+},
   defParamCharset: "utf8", // keep Arabic file names readable
 });
+
 
 export const adminRouter = Router();
 adminRouter.use(requireAuth, requireAdmin);
