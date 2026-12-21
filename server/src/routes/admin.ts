@@ -30,16 +30,33 @@ const productBody = z.object({
   isActive: z.boolean("القيمة يجب أن تكون true أو false.").optional(),
 });
 
+// Allowed file types for sale: extension -> MIME types browsers send for it.
+const ALLOWED_TYPES: Record<string, string[]> = {
+  ".pdf": ["application/pdf"],
+  ".zip": ["application/zip", "application/x-zip-compressed"],
+  ".txt": ["text/plain"],
+  ".png": ["image/png"],
+  ".jpg": ["image/jpeg"],
+  ".jpeg": ["image/jpeg"],
+};
+
 // Product files are saved under a random name in the private storage folder.
 const upload = multer({
   storage: multer.diskStorage({
     destination: env.storageDir,
     filename: (_req, file, done) => {
-      const extension = path.extname(file.originalname).toLowerCase();
-      done(null, randomUUID() + (/^\.[a-z0-9]{1,10}$/.test(extension) ? extension : ""));
+      // Safe to reuse: fileFilter has already checked it against ALLOWED_TYPES.
+      done(null, randomUUID() + path.extname(file.originalname).toLowerCase());
     },
   }),
   limits: { fileSize: env.maxUploadBytes, files: 1 },
+  fileFilter: (_req, file, done) => {
+    const extension = path.extname(file.originalname).toLowerCase();
+    if (!Object.hasOwn(ALLOWED_TYPES, extension) || !ALLOWED_TYPES[extension].includes(file.mimetype)) {
+      return done(errors.validation({ file: ["نوع الملف غير مسموح."] }));
+    }
+    done(null, true);
+  },
   defParamCharset: "utf8", // keep Arabic file names readable
 });
 
