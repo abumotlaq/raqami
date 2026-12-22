@@ -7,15 +7,33 @@ function required(name: string): string {
 }
 
 const port = Number(process.env.PORT ?? 3000);
+const isProduction = process.env.NODE_ENV === "production";
+const configuredCorsOrigins = process.env.CORS_ORIGIN
+  ?.split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+if (
+  isProduction &&
+  (!configuredCorsOrigins?.length || configuredCorsOrigins.includes("*"))
+) {
+  throw new Error("CORS_ORIGIN must contain explicit allowed origins in production.");
+}
+
+const corsOrigins =
+  configuredCorsOrigins?.length && !configuredCorsOrigins.includes("*")
+    ? configuredCorsOrigins
+    : ["http://localhost:5173"];
 
 export const env = {
   port,
+  isProduction,
   databaseUrl: required("DATABASE_URL"),
   // Signs auth tokens and download links.
   jwtSecret: required("JWT_SECRET"),
   tokenTtlSeconds: Number(process.env.TOKEN_TTL_HOURS ?? 24 * 7) * 3600,
-  // Allowed browser origin for the frontend; "*" allows any.
-  corsOrigin: process.env.CORS_ORIGIN ?? "*",
+  // Comma-separated explicit browser origins. Development defaults to Vite.
+  corsOrigins,
   // Base URL used in download links. Defaults to the host of the incoming request.
   publicUrl: process.env.PUBLIC_URL?.replace(/\/+$/, ""),
   // Private folder holding product files. Not served statically.

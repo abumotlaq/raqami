@@ -8,7 +8,13 @@ import { ApiResponseError, getErrorMessage } from '../services/api'
 import type { FieldErrors, RegisterRequestBody } from '../types/api'
 
 export function RegisterPage() {
-  const { register, status, user } = useAuth()
+  const {
+    register,
+    status,
+    user,
+    initializationError,
+    retryInitialization,
+  } = useAuth()
   const location = useLocation()
   const [values, setValues] = useState<RegisterRequestBody>({
     name: '',
@@ -19,6 +25,14 @@ export function RegisterPage() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors | null>(null)
 
   if (status !== 'ready') {
+    if (status === 'error') {
+      return (
+        <ErrorState
+          message={initializationError ?? 'Unable to verify your session.'}
+          onRetry={retryInitialization}
+        />
+      )
+    }
     return <Spinner />
   }
   if (user) {

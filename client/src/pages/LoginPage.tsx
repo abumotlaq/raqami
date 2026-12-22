@@ -18,7 +18,13 @@ function getReturnPath(state: unknown): string {
 }
 
 export function LoginPage() {
-  const { login, status, user } = useAuth()
+  const {
+    login,
+    status,
+    user,
+    initializationError,
+    retryInitialization,
+  } = useAuth()
   const location = useLocation()
   const [values, setValues] = useState<LoginRequestBody>({
     email: '',
@@ -28,6 +34,14 @@ export function LoginPage() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors | null>(null)
 
   if (status !== 'ready') {
+    if (status === 'error') {
+      return (
+        <ErrorState
+          message={initializationError ?? 'Unable to verify your session.'}
+          onRetry={retryInitialization}
+        />
+      )
+    }
     return <Spinner />
   }
   if (user) {

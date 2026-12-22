@@ -7,13 +7,18 @@ import { ErrorState } from './ui/ErrorState'
 export function NavigationBar() {
   const { user, status, logout } = useAuth()
   const [logoutError, setLogoutError] = useState<string | null>(null)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   async function handleLogout() {
+    if (isLoggingOut) return
     setLogoutError(null)
+    setIsLoggingOut(true)
     try {
       await logout()
     } catch (error: unknown) {
       setLogoutError(getErrorMessage(error))
+    } finally {
+      setIsLoggingOut(false)
     }
   }
 
@@ -37,10 +42,10 @@ export function NavigationBar() {
             <button
               className="rounded-control border border-border px-md py-sm"
               type="button"
-              disabled={status !== 'ready'}
+              disabled={status !== 'ready' || isLoggingOut}
               onClick={() => void handleLogout()}
             >
-              Log out
+              {isLoggingOut ? 'Logging out' : 'Log out'}
             </button>
           </>
         ) : (

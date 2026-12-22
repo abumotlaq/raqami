@@ -33,7 +33,7 @@ const productFilters = [
   ...pageParams,
 ];
 
-const secured = [{ bearerAuth: [] }];
+const secured = [{ cookieAuth: [] }];
 const unauthenticated = error("`UNAUTHENTICATED` — missing, invalid, expired or logged-out token.");
 const adminOnly = error("`ADMIN_ONLY` — the user is not an admin.");
 const validation = error("`VALIDATION_FAILED` — `errors` maps each field to its messages.");
@@ -71,7 +71,7 @@ export const openApiDocument = {
   ],
   components: {
     securitySchemes: {
-      bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
+      cookieAuth: { type: "apiKey", in: "cookie", name: "token" },
     },
     schemas: {
       Error: {
@@ -106,7 +106,8 @@ export const openApiDocument = {
       },
       AuthResponse: {
         type: "object",
-        properties: { user: ref("User"), token: { type: "string" } },
+        description: "The session is set in an httpOnly cookie, not returned in JSON.",
+        properties: { user: ref("User") },
       },
       Product: {
         type: "object",
