@@ -3,6 +3,7 @@ import { eq, sql } from "drizzle-orm";
 import { Router } from "express";
 import { z } from "zod";
 import { db } from "../db/index.js";
+import { env } from "../env.js";
 import { users } from "../db/schema.js";
 import { errors } from "../lib/errors.js";
 import { toUser } from "../lib/serialize.js";
@@ -44,7 +45,7 @@ const AUTH_COOKIE = "token";
 const cookieOptions = {
   httpOnly: true,
   sameSite: "lax" as const,
-  secure: false, // set to true behind HTTPS in production
+  secure: env.isProduction,
   path: "/",
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
@@ -66,7 +67,7 @@ authRouter.post("/register", async (req, res) => {
 
   const token = signAuthToken(user);
   res.cookie(AUTH_COOKIE, token, cookieOptions);
-  res.status(201).json({ user: toUser(user), token });
+  res.status(201).json({ user: toUser(user) });
 });
 
 // POST /auth/login — sign in (UC-05).
@@ -79,7 +80,7 @@ authRouter.post("/login", async (req, res) => {
 
   const token = signAuthToken(user);
   res.cookie(AUTH_COOKIE, token, cookieOptions);
-  res.json({ user: toUser(user), token });
+  res.json({ user: toUser(user) });
 });
 
 // POST /auth/logout — invalidate the token.

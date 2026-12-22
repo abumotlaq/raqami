@@ -4,7 +4,6 @@ import { ErrorState } from '../components/ui/ErrorState'
 import { FieldErrors as FieldErrorsList } from '../components/ui/FieldErrors'
 import { Pagination } from '../components/ui/Pagination'
 import { Spinner } from '../components/ui/Spinner'
-import { useAuth } from '../context/AuthContext'
 import { useApiResource } from '../hooks/useApiResource'
 import {
   ApiResponseError,
@@ -36,7 +35,6 @@ function emptyForm(): ProductFormValues {
 }
 
 export function AdminProductsPage() {
-  const { token } = useAuth()
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(12)
   const [form, setForm] = useState<ProductFormValues>(emptyForm)
@@ -47,8 +45,8 @@ export function AdminProductsPage() {
   const [busyProductId, setBusyProductId] = useState<string | null>(null)
   const [operationError, setOperationError] = useState<string | null>(null)
   const loadProducts = useCallback(
-    () => getAdminProducts({ page, per_page: perPage }, token),
-    [page, perPage, token],
+    () => getAdminProducts({ page, per_page: perPage }),
+    [page, perPage],
   )
   const { data, status, error, retry } = useApiResource(loadProducts)
 
@@ -83,10 +81,10 @@ export function AdminProductsPage() {
 
     try {
       if (editingId) {
-        await updateAdminProduct(editingId, form, token)
+        await updateAdminProduct(editingId, form)
         setSuccessMessage('Product updated.')
       } else {
-        await createAdminProduct(form, token)
+        await createAdminProduct(form)
         setSuccessMessage('Product created.')
       }
       cancelEditing()
@@ -105,7 +103,7 @@ export function AdminProductsPage() {
     setSuccessMessage(null)
     setBusyProductId(productId)
     try {
-      await uploadAdminProductFile(productId, file, token)
+      await uploadAdminProductFile(productId, file)
       setSuccessMessage('Product file uploaded.')
       retry()
     } catch (requestError: unknown) {

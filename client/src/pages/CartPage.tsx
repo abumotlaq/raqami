@@ -3,14 +3,12 @@ import { Link, useNavigate } from 'react-router-dom'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { Spinner } from '../components/ui/Spinner'
-import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { ApiResponseError, createOrder, getErrorMessage } from '../services/api'
 import type { ApiErrorCode } from '../types/api'
 
 export function CartPage() {
   const { state, refreshCart, removeItem } = useCart()
-  const { token } = useAuth()
   const navigate = useNavigate()
   const checkoutInProgress = useRef(false)
   const [isProcessing, setIsProcessing] = useState(false)
@@ -25,8 +23,10 @@ export function CartPage() {
     setCheckoutCode(null)
     setIsProcessing(true)
     try {
-      const order = await createOrder(token)
-      void refreshCart().catch(() => undefined)
+      const order = await createOrder()
+      if (order.status === 'paid') {
+        await refreshCart().catch(() => undefined)
+      }
       navigate(`/checkout/result/${encodeURIComponent(order.id)}`)
     } catch (requestError: unknown) {
       setCheckoutMessage(getErrorMessage(requestError))
@@ -45,7 +45,7 @@ export function CartPage() {
   if (state.status === 'error') {
     return (
       <ErrorState
-        message={state.error ?? 'Unable to load the cart.'}
+        message={state.loadError ?? 'Unable to load the cart.'}
         onRetry={() => void refreshCart().catch(() => undefined)}
       />
     )
@@ -54,6 +54,9 @@ export function CartPage() {
     return (
       <main className="space-y-md p-md">
         <h1 className="text-heading">Cart</h1>
+        {state.mutationError ? (
+          <ErrorState message={state.mutationError} />
+        ) : null}
         <EmptyState title="Your cart is empty." />
         <Link to="/">Browse products</Link>
       </main>
@@ -65,7 +68,11 @@ export function CartPage() {
       <h1 className="text-heading">Cart</h1>
       {checkoutMessage ? (
         <ErrorState
-          message={checkoutMessage}
+          message={
+            checkoutCode === 'PAYMENT_FAILED'
+              ? 'فشلت عملية الدفع. لم يتغير محتوى السلة، يمكنك المحاولة مجددًا.'
+              : checkoutMessage
+          }
           onRetry={
             checkoutCode === 'PAYMENT_FAILED'
               ? () => void handleCheckout()

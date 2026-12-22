@@ -20,13 +20,17 @@ type CartStatus = 'idle' | 'loading' | 'ready' | 'error'
 interface CartState {
   cart: Cart | null
   status: CartStatus
-  error: string | null
+  loadError: string | null
+  mutationError: string | null
 }
 
 type CartAction =
   | { type: 'loading' }
   | { type: 'loaded'; cart: Cart }
-  | { type: 'failed'; error: string }
+  | { type: 'load-failed'; error: string }
+  | { type: 'mutation-loading' }
+  | { type: 'mutation-failed'; error: string }
+  | { type: 'mutation-cleared' }
   | { type: 'reset' }
 
 interface CartContextValue {
@@ -39,17 +43,37 @@ interface CartContextValue {
 const initialState: CartState = {
   cart: null,
   status: 'idle',
-  error: null,
+  loadError: null,
+  mutationError: null,
 }
 
-function cartReducer(_state: CartState, action: CartAction): CartState {
+function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
     case 'loading':
-      return { cart: null, status: 'loading', error: null }
+      return { ...state, status: 'loading', loadError: null }
     case 'loaded':
-      return { cart: action.cart, status: 'ready', error: null }
-    case 'failed':
-      return { cart: null, status: 'error', error: action.error }
+      return {
+        cart: action.cart,
+        status: 'ready',
+        loadError: null,
+        mutationError: null,
+      }
+    case 'load-failed':
+      return {
+        ...state,
+        status: 'error',
+        loadError: action.error,
+      }
+    case 'mutation-loading':
+      return { ...state, mutationError: null }
+    case 'mutation-failed':
+      return {
+        ...state,
+        status: state.cart ? 'ready' : state.status,
+        mutationError: action.error,
+      }
+    case 'mutation-cleared':
+      return { ...state, mutationError: null }
     case 'reset':
       return initialState
   }
@@ -62,55 +86,55 @@ interface CartProviderProps {
 }
 
 export function CartProvider({ children }: CartProviderProps) {
-  const { status: authStatus, token } = useAuth()
+  const { status: authStatus, user } = useAuth()
   const [state, dispatch] = useReducer(cartReducer, initialState)
 
   const refreshCart = useCallback(async () => {
     dispatch({ type: 'loading' })
     try {
-      const cart = await getCart(token)
+      const cart = await getCart()
       dispatch({ type: 'loaded', cart })
     } catch (error) {
-      dispatch({ type: 'failed', error: getErrorMessage(error) })
+      dispatch({ type: 'load-failed', error: getErrorMessage(error) })
       throw error
     }
-  }, [token])
+  }, [])
 
   const addItem = useCallback(
     async (productId: string) => {
-      dispatch({ type: 'loading' })
+      dispatch({ type: 'mutation-loading' })
       try {
-        await addCartItemRequest({ productId }, token)
-        await refreshCart()
+        const cart = await addCartItemRequest({ productId })
+        dispatch({ type: 'loaded', cart })
       } catch (error) {
-        dispatch({ type: 'failed', error: getErrorMessage(error) })
+        dispatch({ type: 'mutation-failed', error: getErrorMessage(error) })
         throw error
       }
     },
-    [refreshCart, token],
+    [],
   )
 
   const removeItem = useCallback(
     async (productId: string) => {
-      dispatch({ type: 'loading' })
+      dispatch({ type: 'mutation-loading' })
       try {
-        await removeCartItemRequest(productId, token)
-        await refreshCart()
+        await removeCartItemRequest(productId)
       } catch (error) {
-        dispatch({ type: 'failed', error: getErrorMessage(error) })
+        dispatch({ type: 'mutation-failed', error: getErrorMessage(error) })
         throw error
       }
+      await refreshCart()
     },
-    [refreshCart, token],
+    [refreshCart],
   )
 
   useEffect(() => {
-    if (authStatus === 'ready' && token) {
+    if (authStatus === 'ready' && user) {
       void refreshCart().catch(() => undefined)
     } else if (authStatus === 'ready') {
       dispatch({ type: 'reset' })
     }
-  }, [authStatus, refreshCart, token])
+  }, [authStatus, refreshCart, user])
 
   return (
     <CartContext.Provider value={{ state, refreshCart, addItem, removeItem }}>

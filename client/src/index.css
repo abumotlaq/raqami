@@ -36,11 +36,44 @@
 }
 
 @layer base {
+  html {
+    min-width: 360px;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--leading-body);
+    min-width: 360px;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-offset: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
   }
 }

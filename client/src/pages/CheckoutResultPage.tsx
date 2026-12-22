@@ -2,16 +2,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { Spinner } from '../components/ui/Spinner'
-import { useAuth } from '../context/AuthContext'
 import { useOrderResult } from '../hooks/useOrderResult'
 
 export function CheckoutResultPage() {
   const { orderId = '' } = useParams()
   const navigate = useNavigate()
-  const { token } = useAuth()
   const { data, status, error, isPolling, retry } = useOrderResult(
     orderId,
-    token,
   )
 
   if (status === 'loading') {

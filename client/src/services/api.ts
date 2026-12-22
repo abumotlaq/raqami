@@ -59,8 +59,8 @@ export function setUnauthenticatedHandler(handler: () => void): () => void {
 
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'DELETE' | 'PATCH'
-  token?: string | null
   body?: string | FormData
+  handleUnauthenticated?: boolean
 }
 
 export class ApiResponseError extends Error implements ApiError {
@@ -126,9 +126,6 @@ async function request<T>(
   options: RequestOptions = {},
 ): Promise<T> {
   const headers = new Headers({ Accept: 'application/json' })
-  if (options.token) {
-    headers.set('Authorization', `Bearer ${options.token}`)
-  }
   if (typeof options.body === 'string') {
     headers.set('Content-Type', 'application/json')
   }
@@ -137,12 +134,17 @@ async function request<T>(
     method: options.method ?? 'GET',
     headers,
     body: options.body,
+    credentials: 'include',
   })
   const responseText = await response.text()
 
   if (!response.ok) {
     const apiError = parseErrorPayload(responseText)
-    if (response.status === 401 && apiError.code === 'UNAUTHENTICATED') {
+    if (
+      options.handleUnauthenticated !== false &&
+      response.status === 401 &&
+      apiError.code === 'UNAUTHENTICATED'
+    ) {
       unauthenticatedHandler?.()
     }
     throw new ApiResponseError(apiError, response.status)
@@ -186,12 +188,15 @@ export function login(body: LoginRequestBody): Promise<AuthResponse> {
   })
 }
 
-export function logout(token?: string | null): Promise<void> {
-  return request<void>('/auth/logout', { method: 'POST', token })
+export function logout(): Promise<void> {
+  return request<void>('/auth/logout', {
+    method: 'POST',
+    handleUnauthenticated: false,
+  })
 }
 
-export function getCurrentUser(token?: string | null): Promise<User> {
-  return request<User>('/auth/me', { token })
+export function getCurrentUser(): Promise<User> {
+  return request<User>('/auth/me', { handleUnauthenticated: false })
 }
 
 export function getProducts(
@@ -212,80 +217,68 @@ export function getProduct(id: string): Promise<Product> {
   return request<Product>(`/products/${encodeURIComponent(id)}`)
 }
 
-export function getCart(token?: string | null): Promise<Cart> {
-  return request<Cart>('/cart', { token })
+export function getCart(): Promise<Cart> {
+  return request<Cart>('/cart')
 }
 
 export function addCartItem(
   body: AddCartItemRequestBody,
-  token?: string | null,
 ): Promise<Cart> {
   return request<Cart>('/cart/items', {
     method: 'POST',
-    token,
     body: JSON.stringify(body),
   })
 }
 
 export function removeCartItem(
   productId: string,
-  token?: string | null,
 ): Promise<void> {
   return request<void>(`/cart/items/${encodeURIComponent(productId)}`, {
     method: 'DELETE',
-    token,
   })
 }
 
-export function createOrder(token?: string | null): Promise<Order> {
-  return request<Order>('/orders', { method: 'POST', token })
+export function createOrder(): Promise<Order> {
+  return request<Order>('/orders', { method: 'POST' })
 }
 
 export function getOrders(
   params: PaginationQuery = {},
-  token?: string | null,
 ): Promise<Paginated<Order>> {
-  return request<Paginated<Order>>(`/orders${queryString(params)}`, { token })
+  return request<Paginated<Order>>(`/orders${queryString(params)}`)
 }
 
 export function getOrder(
   id: string,
-  token?: string | null,
 ): Promise<Order> {
-  return request<Order>(`/orders/${encodeURIComponent(id)}`, { token })
+  return request<Order>(`/orders/${encodeURIComponent(id)}`)
 }
 
-export function getLibrary(token?: string | null): Promise<LibraryResponse> {
-  return request<LibraryResponse>('/library', { token })
+export function getLibrary(): Promise<LibraryResponse> {
+  return request<LibraryResponse>('/library')
 }
 
 export function getDownloadLink(
   productId: string,
-  token?: string | null,
 ): Promise<DownloadLink> {
   return request<DownloadLink>(
     `/library/${encodeURIComponent(productId)}/download`,
-    { token },
   )
 }
 
 export function getAdminProducts(
   params: PaginationQuery = {},
-  token?: string | null,
 ): Promise<Paginated<AdminProduct>> {
   return request<Paginated<AdminProduct>>(
     `/admin/products${queryString(params)}`,
-    { token },
   )
 }
 
 export function createAdminProduct(
   body: AdminProductCreateRequestBody,
-  token?: string | null,
 ): Promise<AdminProduct> {
   return request<AdminProduct>('/admin/products', {
     method: 'POST',
-    token,
     body: JSON.stringify(body),
   })
 }
@@ -293,11 +286,9 @@ export function createAdminProduct(
 export function updateAdminProduct(
   id: string,
   body: AdminProductPatchRequestBody,
-  token?: string | null,
 ): Promise<AdminProduct> {
   return request<AdminProduct>(`/admin/products/${encodeURIComponent(id)}`, {
     method: 'PATCH',
-    token,
     body: JSON.stringify(body),
   })
 }
@@ -305,21 +296,17 @@ export function updateAdminProduct(
 export function uploadAdminProductFile(
   id: string,
   file: File,
-  token?: string | null,
 ): Promise<AdminProduct> {
   const body = new FormData()
   body.append('file', file)
   return request<AdminProduct>(
     `/admin/products/${encodeURIComponent(id)}/file`,
-    { method: 'POST', token, body },
+    { method: 'POST', body },
   )
 }
 
 export function getAdminOrders(
   params: PaginationQuery = {},
-  token?: string | null,
 ): Promise<Paginated<AdminOrder>> {
-  return request<Paginated<AdminOrder>>(`/admin/orders${queryString(params)}`, {
-    token,
-  })
+  return request<Paginated<AdminOrder>>(`/admin/orders${queryString(params)}`)
 }

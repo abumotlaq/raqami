@@ -4,18 +4,16 @@ import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { Pagination } from '../components/ui/Pagination'
 import { Spinner } from '../components/ui/Spinner'
-import { useAuth } from '../context/AuthContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { getOrders } from '../services/api'
 import type { Order, Paginated } from '../types/api'
 
 export function OrdersPage() {
-  const { token } = useAuth()
   const [page, setPage] = useState(1)
   const [perPage, setPerPage] = useState(12)
   const loadOrders = useCallback(
-    () => getOrders({ page, per_page: perPage }, token),
-    [page, perPage, token],
+    () => getOrders({ page, per_page: perPage }),
+    [page, perPage],
   )
   const { data, status, error, retry } =
     useApiResource<Paginated<Order>>(loadOrders)

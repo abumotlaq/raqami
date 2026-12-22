@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { ErrorState } from '../ui/ErrorState'
-import { getDownloadLink, getErrorMessage } from '../../services/api'
-import { useAuth } from '../../context/AuthContext'
+import { ApiResponseError, getDownloadLink } from '../../services/api'
 
 interface DownloadButtonProps {
   productId: string
 }
 
 export function DownloadButton({ productId }: DownloadButtonProps) {
-  const { token } = useAuth()
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -25,11 +23,22 @@ export function DownloadButton({ productId }: DownloadButtonProps) {
 
     downloadTab.opener = null
     try {
-      const link = await getDownloadLink(productId, token)
+      const link = await getDownloadLink(productId)
       downloadTab.location.href = link.url
     } catch (requestError: unknown) {
       downloadTab.close()
-      const message = getErrorMessage(requestError)
+      let message = 'تعذر تحميل ملف التنزيل.'
+      if (requestError instanceof ApiResponseError) {
+        if (requestError.code === 'PRODUCT_NOT_PURCHASED') {
+          message = 'لا يمكنك تنزيل هذا المنتج لعدم شرائه.'
+        } else if (requestError.code === 'FILE_NOT_AVAILABLE') {
+          message = 'الملف غير متاح حاليًا.'
+        } else if (requestError.code === 'DOWNLOAD_LINK_INVALID') {
+          message = 'انتهت صلاحية رابط التنزيل. يرجى طلب رابط جديد.'
+        } else {
+          message = requestError.message
+        }
+      }
       setError(message)
     } finally {
       setIsLoading(false)

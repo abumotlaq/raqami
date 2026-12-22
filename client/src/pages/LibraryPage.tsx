@@ -4,14 +4,12 @@ import { DownloadButton } from '../components/library/DownloadButton'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { Spinner } from '../components/ui/Spinner'
-import { useAuth } from '../context/AuthContext'
 import { useApiResource } from '../hooks/useApiResource'
 import { getLibrary } from '../services/api'
 import type { LibraryResponse } from '../types/api'
 
 export function LibraryPage() {
-  const { token } = useAuth()
-  const loadLibrary = useCallback(() => getLibrary(token), [token])
+  const loadLibrary = useCallback(() => getLibrary(), [])
   const { data, status, error, retry } =
     useApiResource<LibraryResponse>(loadLibrary)
 
