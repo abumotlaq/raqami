@@ -45,7 +45,7 @@ export function CartPage() {
   if (state.status === 'error') {
     return (
       <ErrorState
-        message={state.loadError ?? 'Unable to load the cart.'}
+        message={state.loadError ?? 'تعذر تحميل السلة.'}
         onRetry={() => void refreshCart().catch(() => undefined)}
       />
     )
@@ -53,19 +53,19 @@ export function CartPage() {
   if (!state.cart || state.cart.items.length === 0) {
     return (
       <main className="space-y-md p-md">
-        <h1 className="text-heading">Cart</h1>
+        <h1 className="text-heading">السلة</h1>
         {state.mutationError ? (
           <ErrorState message={state.mutationError} />
         ) : null}
-        <EmptyState title="Your cart is empty." />
-        <Link to="/">Browse products</Link>
+        <EmptyState title="سلتك فارغة." />
+        <Link to="/">تصفح المنتجات</Link>
       </main>
     )
   }
 
   return (
     <main className="space-y-md p-md">
-      <h1 className="text-heading">Cart</h1>
+      <h1 className="text-heading">السلة</h1>
       {checkoutMessage ? (
         <ErrorState
           message={
@@ -89,7 +89,7 @@ export function CartPage() {
             <div className="space-y-xs">
               <h2 className="text-subheading">{product.title}</h2>
               <p>{Number(product.price).toFixed(2)}</p>
-              <p>Quantity: {quantity}</p>
+              <p>الكمية: {quantity}</p>
             </div>
             <button
               className="rounded-control border border-border px-md py-sm"
@@ -99,21 +99,21 @@ export function CartPage() {
                 void removeItem(product.id).catch(() => undefined)
               }
             >
-              Remove
+              إزالة
             </button>
           </li>
         ))}
       </ul>
-      <p>Total: {Number(state.cart.total).toFixed(2)}</p>
+      <p>الإجمالي: {Number(state.cart.total).toFixed(2)}</p>
       <button
         className="rounded-control bg-primary px-md py-sm text-primary-foreground"
         type="button"
         disabled={isProcessing || state.cart.items.length === 0}
         onClick={() => void handleCheckout()}
       >
-        {isProcessing ? 'Processing' : 'Proceed to checkout'}
+        {isProcessing ? 'جارٍ المعالجة' : 'المتابعة للدفع'}
       </button>
-      {isProcessing ? <Spinner label="Processing checkout" /> : null}
+      {isProcessing ? <Spinner label="جارٍ إتمام عملية الدفع" /> : null}
     </main>
   )
 }

@@ -28,7 +28,7 @@ export function RegisterPage() {
     if (status === 'error') {
       return (
         <ErrorState
-          message={initializationError ?? 'Unable to verify your session.'}
+          message={initializationError ?? 'تعذر التحقق من جلستك.'}
           onRetry={retryInitialization}
         />
       )
@@ -55,11 +55,11 @@ export function RegisterPage() {
 
   return (
     <main className="space-y-md p-md">
-      <h1 className="text-heading">Create an account</h1>
+      <h1 className="text-heading">إنشاء حساب</h1>
       {message ? <ErrorState message={message} /> : null}
       <form className="grid gap-md" onSubmit={handleSubmit}>
         <label className="grid gap-xs">
-          Name
+          الاسم
           <input
             autoComplete="name"
             className="rounded-control border border-border bg-surface px-md py-sm"
@@ -73,7 +73,7 @@ export function RegisterPage() {
           <FieldErrorsList messages={fieldErrors?.name} />
         </label>
         <label className="grid gap-xs">
-          Email
+          البريد الإلكتروني
           <input
             autoComplete="email"
             className="rounded-control border border-border bg-surface px-md py-sm"
@@ -88,7 +88,7 @@ export function RegisterPage() {
           <FieldErrorsList messages={fieldErrors?.email} />
         </label>
         <label className="grid gap-xs">
-          Password
+          كلمة المرور
           <input
             autoComplete="new-password"
             className="rounded-control border border-border bg-surface px-md py-sm"
@@ -110,11 +110,11 @@ export function RegisterPage() {
           className="rounded-control bg-primary px-md py-sm text-primary-foreground"
           type="submit"
         >
-          Register
+          إنشاء حساب
         </button>
       </form>
       <p>
-        <Link to="/login">Log in</Link>
+        <Link to="/login">تسجيل الدخول</Link>
       </p>
     </main>
   )

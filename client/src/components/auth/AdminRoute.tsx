@@ -11,7 +11,7 @@ export function AdminRoute() {
     if (status === 'error') {
       return (
         <ErrorState
-          message={initializationError ?? 'Unable to verify your session.'}
+          message={initializationError ?? 'تعذر التحقق من جلستك.'}
           onRetry={retryInitialization}
         />
       )
@@ -29,7 +29,7 @@ export function AdminRoute() {
     )
   }
   if (user?.role !== 'admin') {
-    return <p role="alert">Access denied</p>
+    return <p role="alert">تم رفض الوصول</p>
   }
 
   return <Outlet />

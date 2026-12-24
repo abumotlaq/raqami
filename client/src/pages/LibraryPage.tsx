@@ -19,7 +19,7 @@ export function LibraryPage() {
   if (status === 'error') {
     return (
       <ErrorState
-        message={error ?? 'Unable to load the library.'}
+        message={error ?? 'تعذر تحميل المكتبة.'}
         onRetry={retry}
       />
     )
@@ -27,16 +27,16 @@ export function LibraryPage() {
   if (!data || data.data.length === 0) {
     return (
       <main className="space-y-md p-md">
-        <h1 className="text-heading">Library</h1>
-        <EmptyState title="Your library is empty." />
-        <Link to="/">Browse products</Link>
+        <h1 className="text-heading">المكتبة</h1>
+        <EmptyState title="مكتبتك فارغة." />
+        <Link to="/">تصفح المنتجات</Link>
       </main>
     )
   }
 
   return (
     <main className="space-y-md p-md">
-      <h1 className="text-heading">Library</h1>
+      <h1 className="text-heading">المكتبة</h1>
       <ul className="grid gap-md sm:grid-cols-2">
         {data.data.map(({ product, purchasedAt }) => (
           <li
@@ -45,7 +45,7 @@ export function LibraryPage() {
           >
             <h2 className="text-subheading">{product.title}</h2>
             <p>
-              Purchased{' '}
+              تم الشراء في{' '}
               <time dateTime={purchasedAt}>{purchasedAt}</time>
             </p>
             <DownloadButton productId={product.id} />

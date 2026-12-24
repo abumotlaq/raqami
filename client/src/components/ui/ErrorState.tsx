@@ -9,7 +9,7 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
       <p>{message}</p>
       {onRetry ? (
         <button type="button" onClick={onRetry}>
-          Retry
+          إعادة المحاولة
         </button>
       ) : null}
     </section>

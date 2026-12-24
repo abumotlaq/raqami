@@ -38,6 +38,7 @@
 @layer base {
   html {
     min-width: 360px;
+    direction: rtl;
   }
 
   body {
@@ -47,6 +48,8 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     min-width: 360px;
+    direction: rtl;
+    text-align: right;
   }
 
   #root {

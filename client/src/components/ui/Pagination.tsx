@@ -27,17 +27,17 @@ export function Pagination({
   }
 
   return (
-    <nav aria-label="Pagination" className="flex flex-wrap items-center gap-md">
+    <nav aria-label="ترقيم الصفحات" className="flex flex-wrap items-center gap-md">
       <button
         type="button"
         className="rounded-control border border-border bg-surface px-md py-sm"
         disabled={meta.currentPage <= 1}
         onClick={() => onPageChange(meta.currentPage - 1)}
       >
-        Previous
+        السابق
       </button>
       <span>
-        Page {meta.currentPage} of {meta.lastPage} ({meta.total} items)
+        الصفحة {meta.currentPage} من {meta.lastPage} ({meta.total} عنصرًا)
       </span>
       <button
         type="button"
@@ -45,12 +45,12 @@ export function Pagination({
         disabled={meta.currentPage >= meta.lastPage}
         onClick={() => onPageChange(meta.currentPage + 1)}
       >
-        Next
+        التالي
       </button>
       <label className="flex items-center gap-sm">
-        Items per page
+        العناصر في كل صفحة
         <input
-          aria-label="Items per page"
+          aria-label="العناصر في كل صفحة"
           className="w-24 rounded-control border border-border bg-surface px-sm py-xs"
           type="number"
           min={1}

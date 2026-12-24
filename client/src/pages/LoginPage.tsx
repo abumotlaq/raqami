@@ -37,7 +37,7 @@ export function LoginPage() {
     if (status === 'error') {
       return (
         <ErrorState
-          message={initializationError ?? 'Unable to verify your session.'}
+          message={initializationError ?? 'تعذر التحقق من جلستك.'}
           onRetry={retryInitialization}
         />
       )
@@ -64,11 +64,11 @@ export function LoginPage() {
 
   return (
     <main className="space-y-md p-md">
-      <h1 className="text-heading">Login</h1>
+      <h1 className="text-heading">تسجيل الدخول</h1>
       {message ? <ErrorState message={message} /> : null}
       <form className="grid gap-md" onSubmit={handleSubmit}>
         <label className="grid gap-xs">
-          Email
+          البريد الإلكتروني
           <input
             autoComplete="email"
             className="rounded-control border border-border bg-surface px-md py-sm"
@@ -83,7 +83,7 @@ export function LoginPage() {
           <FieldErrorsList messages={fieldErrors?.email} />
         </label>
         <label className="grid gap-xs">
-          Password
+          كلمة المرور
           <input
             autoComplete="current-password"
             className="rounded-control border border-border bg-surface px-md py-sm"
@@ -104,11 +104,11 @@ export function LoginPage() {
           className="rounded-control bg-primary px-md py-sm text-primary-foreground"
           type="submit"
         >
-          Log in
+          تسجيل الدخول
         </button>
       </form>
       <p>
-        <Link to="/register">Create an account</Link>
+        <Link to="/register">إنشاء حساب</Link>
       </p>
     </main>
   )

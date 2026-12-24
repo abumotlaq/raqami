@@ -24,19 +24,19 @@ export function NavigationBar() {
 
   return (
     <header className="space-y-sm border-b border-border bg-surface p-md">
-      <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-md">
+      <nav aria-label="التنقل الرئيسي" className="flex flex-wrap items-center gap-md">
         <Link className="text-subheading" to="/">
-          Raqami
+          رَقْمي
         </Link>
         {user ? (
           <>
-            <Link to="/cart">Cart</Link>
-            <Link to="/orders">Orders</Link>
-            <Link to="/library">Library</Link>
+            <Link to="/cart">السلة</Link>
+            <Link to="/orders">الطلبات</Link>
+            <Link to="/library">المكتبة</Link>
             {user.role === 'admin' ? (
               <>
-                <Link to="/admin/products">Admin products</Link>
-                <Link to="/admin/orders">Admin orders</Link>
+                <Link to="/admin/products">إدارة المنتجات</Link>
+                <Link to="/admin/orders">إدارة الطلبات</Link>
               </>
             ) : null}
             <button
@@ -45,13 +45,13 @@ export function NavigationBar() {
               disabled={status !== 'ready' || isLoggingOut}
               onClick={() => void handleLogout()}
             >
-              {isLoggingOut ? 'Logging out' : 'Log out'}
+              {isLoggingOut ? 'جارٍ تسجيل الخروج' : 'تسجيل الخروج'}
             </button>
           </>
         ) : (
           <>
-            <Link to="/login">Log in</Link>
-            <Link to="/register">Register</Link>
+            <Link to="/login">تسجيل الدخول</Link>
+            <Link to="/register">إنشاء حساب</Link>
           </>
         )}
       </nav>

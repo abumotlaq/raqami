@@ -30,10 +30,10 @@ export function HomePage() {
 
   return (
     <main className="space-y-md p-md">
-      <h1 className="text-heading">Products</h1>
-      <section aria-label="Product filters" className="grid gap-md sm:grid-cols-2">
+      <h1 className="text-heading">المنتجات</h1>
+      <section aria-label="تصفية المنتجات" className="grid gap-md sm:grid-cols-2">
         <label className="grid gap-xs">
-          Search
+          البحث
           <input
             className="rounded-control border border-border bg-surface px-md py-sm"
             name="search"
@@ -43,7 +43,7 @@ export function HomePage() {
           />
         </label>
         <label className="grid gap-xs">
-          Category
+          التصنيف
           <input
             className="rounded-control border border-border bg-surface px-md py-sm"
             name="category"
@@ -56,14 +56,14 @@ export function HomePage() {
       {status === 'loading' ? <Spinner /> : null}
       {status === 'error' ? (
         <ErrorState
-          message={error ?? 'Unable to load products.'}
+          message={error ?? 'تعذر تحميل المنتجات.'}
           onRetry={retry}
         />
       ) : null}
       {status === 'success' && data?.data.length === 0 ? (
         <EmptyState
-          title="No products match these filters."
-          actionLabel="Clear filters"
+          title="لا توجد منتجات تطابق عوامل التصفية."
+          actionLabel="مسح عوامل التصفية"
           onAction={() => {
             updateSearch('')
             updateCategory('')

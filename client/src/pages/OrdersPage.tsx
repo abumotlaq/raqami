@@ -24,7 +24,7 @@ export function OrdersPage() {
   if (status === 'error') {
     return (
       <ErrorState
-        message={error ?? 'Unable to load orders.'}
+        message={error ?? 'تعذر تحميل الطلبات.'}
         onRetry={retry}
       />
     )
@@ -32,9 +32,9 @@ export function OrdersPage() {
   if (!data || data.data.length === 0) {
     return (
       <main className="space-y-md p-md">
-        <h1 className="text-heading">Orders</h1>
-        <EmptyState title="No orders are available." />
-        <Link to="/">Browse products</Link>
+        <h1 className="text-heading">الطلبات</h1>
+        <EmptyState title="لا توجد طلبات متاحة." />
+        <Link to="/">تصفح المنتجات</Link>
         {data ? (
           <Pagination
             meta={data.meta}
@@ -51,16 +51,16 @@ export function OrdersPage() {
 
   return (
     <main className="space-y-md p-md">
-      <h1 className="text-heading">Orders</h1>
+      <h1 className="text-heading">الطلبات</h1>
       <ul className="grid gap-md">
         {data.data.map((order) => (
           <li
             className="space-y-sm rounded-card border border-border bg-surface p-md"
             key={order.id}
           >
-            <h2 className="text-subheading">Order {order.id}</h2>
-            <p>Status: {order.status}</p>
-            <p>Total: {Number(order.total).toFixed(2)}</p>
+            <h2 className="text-subheading">الطلب {order.id}</h2>
+            <p>الحالة: {order.status === 'paid' ? 'مدفوع' : order.status === 'failed' ? 'فشل' : 'قيد الانتظار'}</p>
+            <p>الإجمالي: {Number(order.total).toFixed(2)}</p>
             <time dateTime={order.createdAt}>{order.createdAt}</time>
             <ul className="grid gap-sm">
               {order.items.map((item) => (
