@@ -14,7 +14,7 @@ export function CheckoutResultPage() {
   if (status === 'loading') {
     return (
       <main>
-        <h1>Processing order</h1>
+        <h1>جارٍ معالجة الطلب</h1>
         <Spinner />
       </main>
     )
@@ -22,7 +22,7 @@ export function CheckoutResultPage() {
   if (status === 'error') {
     return (
       <ErrorState
-        message={error ?? 'Unable to load this order.'}
+        message={error ?? 'تعذر تحميل هذا الطلب.'}
         onRetry={retry}
       />
     )
@@ -30,8 +30,8 @@ export function CheckoutResultPage() {
   if (!data) {
     return (
       <EmptyState
-        title="This order is unavailable."
-        actionLabel="View orders"
+        title="هذا الطلب غير متاح."
+        actionLabel="عرض الطلبات"
         onAction={() => navigate('/orders')}
       />
     )
@@ -39,13 +39,13 @@ export function CheckoutResultPage() {
   if (data.status === 'pending') {
     return (
       <main className="space-y-md p-md">
-        <h1 className="text-heading">Order pending</h1>
-        <p>Waiting for the order status to update.</p>
-        {isPolling ? <Spinner label="Checking order status" /> : null}
-        <p>Order: {data.id}</p>
-        <p>Status: {data.status}</p>
-        <p>Total: {Number(data.total).toFixed(2)}</p>
-        <Link to="/library">Go to library</Link>
+        <h1 className="text-heading">الطلب قيد الانتظار</h1>
+        <p>بانتظار تحديث حالة الطلب.</p>
+        {isPolling ? <Spinner label="جارٍ التحقق من حالة الطلب" /> : null}
+        <p>الطلب: {data.id}</p>
+        <p>الحالة: قيد الانتظار</p>
+        <p>الإجمالي: {Number(data.total).toFixed(2)}</p>
+        <Link to="/library">الانتقال إلى المكتبة</Link>
       </main>
     )
   }
@@ -53,13 +53,13 @@ export function CheckoutResultPage() {
   return (
     <main className="space-y-md p-md">
       <h1 className="text-heading">
-        {data.status === 'paid' ? 'Order successful' : 'Order failed'}
+        {data.status === 'paid' ? 'تمت عملية الطلب بنجاح' : 'فشلت عملية الطلب'}
       </h1>
-      <p>Order: {data.id}</p>
-      <p>Status: {data.status}</p>
-      <p>Total: {Number(data.total).toFixed(2)}</p>
+      <p>الطلب: {data.id}</p>
+      <p>الحالة: {data.status === 'paid' ? 'مدفوع' : 'فشل'}</p>
+      <p>الإجمالي: {Number(data.total).toFixed(2)}</p>
       <time dateTime={data.createdAt}>{data.createdAt}</time>
-      <Link to="/library">Go to library</Link>
+      <Link to="/library">الانتقال إلى المكتبة</Link>
     </main>
   )
 }

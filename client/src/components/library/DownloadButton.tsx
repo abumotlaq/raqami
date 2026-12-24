@@ -16,7 +16,7 @@ export function DownloadButton({ productId }: DownloadButtonProps) {
     const downloadTab = window.open('', '_blank')
 
     if (!downloadTab) {
-      setError('Allow pop-ups to open the download in a new tab.')
+      setError('اسمح بالنوافذ المنبثقة لفتح التنزيل في علامة تبويب جديدة.')
       setIsLoading(false)
       return
     }
@@ -48,7 +48,7 @@ export function DownloadButton({ productId }: DownloadButtonProps) {
   return (
     <div>
       <button type="button" disabled={isLoading} onClick={handleDownload}>
-        {isLoading ? 'Preparing download' : 'Download'}
+        {isLoading ? 'جارٍ تجهيز التنزيل' : 'تنزيل'}
       </button>
       {error ? <ErrorState message={error} onRetry={handleDownload} /> : null}
     </div>

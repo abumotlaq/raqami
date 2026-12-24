@@ -12,7 +12,7 @@ export function ProtectedRoute() {
     if (status === 'error') {
       return (
         <ErrorState
-          message={initializationError ?? 'Unable to verify your session.'}
+          message={initializationError ?? 'تعذر التحقق من جلستك.'}
           onRetry={retryInitialization}
         />
       )

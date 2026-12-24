@@ -48,7 +48,7 @@ export function ProductDetailsPage() {
   if (status === 'error') {
     return (
       <ErrorState
-        message={error ?? 'Unable to load this product.'}
+        message={error ?? 'تعذر تحميل هذا المنتج.'}
         onRetry={retry}
       />
     )
@@ -56,8 +56,8 @@ export function ProductDetailsPage() {
   if (!data) {
     return (
       <EmptyState
-        title="This product is unavailable."
-        actionLabel="Browse products"
+        title="هذا المنتج غير متاح."
+        actionLabel="تصفح المنتجات"
         onAction={() => navigate('/')}
       />
     )
@@ -71,16 +71,16 @@ export function ProductDetailsPage() {
       <p>{Number(data.price).toFixed(2)}</p>
       <img className="w-full" src={data.imageUrl} alt={data.title} />
       {cartError ? <ErrorState message={cartError} /> : null}
-      {added ? <p role="status">Added to cart.</p> : null}
+      {added ? <p role="status">تمت الإضافة إلى السلة.</p> : null}
       <button
         className="rounded-control bg-primary px-md py-sm text-primary-foreground"
         type="button"
         disabled={isAdding}
         onClick={() => void handleAddToCart()}
       >
-        {isAdding ? 'Adding to cart' : 'Add to cart'}
+        {isAdding ? 'جارٍ الإضافة إلى السلة' : 'إضافة إلى السلة'}
       </button>
-      {user ? <Link to="/cart">View cart</Link> : null}
+      {user ? <Link to="/cart">عرض السلة</Link> : null}
     </main>
   )
 }

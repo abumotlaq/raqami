@@ -82,10 +82,10 @@ export function AdminProductsPage() {
     try {
       if (editingId) {
         await updateAdminProduct(editingId, form)
-        setSuccessMessage('Product updated.')
+        setSuccessMessage('تم تحديث المنتج.')
       } else {
         await createAdminProduct(form)
-        setSuccessMessage('Product created.')
+        setSuccessMessage('تم إنشاء المنتج.')
       }
       cancelEditing()
       retry()
@@ -104,7 +104,7 @@ export function AdminProductsPage() {
     setBusyProductId(productId)
     try {
       await uploadAdminProductFile(productId, file)
-      setSuccessMessage('Product file uploaded.')
+      setSuccessMessage('تم رفع ملف المنتج.')
       retry()
     } catch (requestError: unknown) {
       setOperationError(getErrorMessage(requestError))
@@ -117,26 +117,26 @@ export function AdminProductsPage() {
     return <Spinner />
   }
   if (status === 'error') {
-    return <ErrorState message={error ?? 'Unable to load admin products.'} onRetry={retry} />
+    return <ErrorState message={error ?? 'تعذر تحميل منتجات الإدارة.'} onRetry={retry} />
   }
   if (!data) {
-    return <EmptyState title="Product data is unavailable." />
+    return <EmptyState title="بيانات المنتج غير متاحة." />
   }
 
   return (
     <main className="space-y-md p-md">
-      <h1 className="text-heading">Admin products</h1>
+      <h1 className="text-heading">إدارة المنتجات</h1>
       {successMessage ? <p role="status">{successMessage}</p> : null}
       {operationError ? <ErrorState message={operationError} /> : null}
 
       <section className="space-y-md rounded-card border border-border bg-surface p-md">
         <h2 className="text-subheading">
-          {editingId ? 'Edit product' : 'Create product'}
+          {editingId ? 'تعديل المنتج' : 'إنشاء منتج'}
         </h2>
         {formMessage ? <ErrorState message={formMessage} /> : null}
         <form className="grid gap-md" onSubmit={handleSubmit}>
           <label className="grid gap-xs">
-            Title
+            العنوان
             <input
               className="rounded-control border border-border bg-surface px-md py-sm"
               name="title"
@@ -149,7 +149,7 @@ export function AdminProductsPage() {
             <FieldErrorsList messages={fieldErrors?.title} />
           </label>
           <label className="grid gap-xs">
-            Category
+            التصنيف
             <input
               className="rounded-control border border-border bg-surface px-md py-sm"
               name="category"
@@ -165,7 +165,7 @@ export function AdminProductsPage() {
             <FieldErrorsList messages={fieldErrors?.category} />
           </label>
           <label className="grid gap-xs">
-            Price
+            السعر
             <input
               className="rounded-control border border-border bg-surface px-md py-sm"
               name="price"
@@ -179,7 +179,7 @@ export function AdminProductsPage() {
             <FieldErrorsList messages={fieldErrors?.price} />
           </label>
           <label className="grid gap-xs">
-            Description
+            الوصف
             <textarea
               className="rounded-control border border-border bg-surface px-md py-sm"
               name="description"
@@ -195,7 +195,7 @@ export function AdminProductsPage() {
             <FieldErrorsList messages={fieldErrors?.description} />
           </label>
           <label className="grid gap-xs">
-            Image URL
+            رابط الصورة
             <input
               className="rounded-control border border-border bg-surface px-md py-sm"
               name="imageUrl"
@@ -223,14 +223,14 @@ export function AdminProductsPage() {
                 }))
               }
             />
-            Active
+            نشط
           </label>
           <div className="flex flex-wrap gap-sm">
             <button
               className="rounded-control bg-primary px-md py-sm text-primary-foreground"
               type="submit"
             >
-              {editingId ? 'Save changes' : 'Create product'}
+              {editingId ? 'حفظ التغييرات' : 'إنشاء منتج'}
             </button>
             {editingId ? (
               <button
@@ -238,7 +238,7 @@ export function AdminProductsPage() {
                 type="button"
                 onClick={cancelEditing}
               >
-                Cancel
+                إلغاء
               </button>
             ) : null}
           </div>
@@ -246,18 +246,18 @@ export function AdminProductsPage() {
       </section>
 
       {data.data.length === 0 ? (
-        <EmptyState title="No products are available." />
+        <EmptyState title="لا توجد منتجات متاحة." />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left">
+          <table className="w-full border-collapse text-right">
             <thead>
               <tr>
-                <th className="border-b border-border p-sm">Title</th>
-                <th className="border-b border-border p-sm">Category</th>
-                <th className="border-b border-border p-sm">Price</th>
-                <th className="border-b border-border p-sm">Active</th>
-                <th className="border-b border-border p-sm">File uploaded</th>
-                <th className="border-b border-border p-sm">Actions</th>
+                <th className="border-b border-border p-sm">العنوان</th>
+                <th className="border-b border-border p-sm">التصنيف</th>
+                <th className="border-b border-border p-sm">السعر</th>
+                <th className="border-b border-border p-sm">نشط</th>
+                <th className="border-b border-border p-sm">تم رفع الملف</th>
+                <th className="border-b border-border p-sm">الإجراءات</th>
               </tr>
             </thead>
             <tbody>
@@ -269,10 +269,10 @@ export function AdminProductsPage() {
                     {Number(product.price).toFixed(2)}
                   </td>
                   <td className="border-b border-border p-sm">
-                    {String(product.isActive)}
+                    {product.isActive ? 'نعم' : 'لا'}
                   </td>
                   <td className="border-b border-border p-sm">
-                    {String(product.hasFile)}
+                    {product.hasFile ? 'نعم' : 'لا'}
                   </td>
                   <td className="border-b border-border p-sm">
                     <div className="grid gap-sm">
@@ -281,12 +281,12 @@ export function AdminProductsPage() {
                         type="button"
                         onClick={() => startEditing(product)}
                       >
-                        Edit
+                        تعديل
                       </button>
                       <label className="grid gap-xs">
-                        Upload file
+                        رفع ملف
                         <input
-                          aria-label={`Upload file for ${product.title}`}
+                          aria-label={`رفع ملف لـ ${product.title}`}
                           type="file"
                           disabled={busyProductId === product.id}
                           onChange={(event) => {
@@ -297,7 +297,7 @@ export function AdminProductsPage() {
                         />
                       </label>
                       {busyProductId === product.id ? (
-                        <Spinner label="Uploading file" />
+                        <Spinner label="جارٍ رفع الملف" />
                       ) : null}
                     </div>
                   </td>

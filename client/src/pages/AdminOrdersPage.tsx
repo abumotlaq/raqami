@@ -24,7 +24,7 @@ export function AdminOrdersPage() {
   if (status === 'error') {
     return (
       <ErrorState
-        message={error ?? 'Unable to load admin orders.'}
+        message={error ?? 'تعذر تحميل طلبات الإدارة.'}
         onRetry={retry}
       />
     )
@@ -32,9 +32,9 @@ export function AdminOrdersPage() {
   if (!data || data.data.length === 0) {
     return (
       <main className="space-y-md p-md">
-        <h1 className="text-heading">Admin orders</h1>
-        <EmptyState title="No orders are available." />
-        <Link to="/admin/products">Manage products</Link>
+        <h1 className="text-heading">إدارة الطلبات</h1>
+        <EmptyState title="لا توجد طلبات متاحة." />
+        <Link to="/admin/products">إدارة المنتجات</Link>
         {data ? (
           <Pagination
             meta={data.meta}
@@ -51,23 +51,23 @@ export function AdminOrdersPage() {
 
   return (
     <main className="space-y-md p-md">
-      <h1 className="text-heading">Admin orders</h1>
+      <h1 className="text-heading">إدارة الطلبات</h1>
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
+        <table className="w-full border-collapse text-right">
           <thead>
             <tr>
-              <th className="border-b border-border p-sm">Order</th>
-              <th className="border-b border-border p-sm">Status</th>
-              <th className="border-b border-border p-sm">Total</th>
-              <th className="border-b border-border p-sm">Buyer</th>
-              <th className="border-b border-border p-sm">Items</th>
+              <th className="border-b border-border p-sm">الطلب</th>
+              <th className="border-b border-border p-sm">الحالة</th>
+              <th className="border-b border-border p-sm">الإجمالي</th>
+              <th className="border-b border-border p-sm">المشتري</th>
+              <th className="border-b border-border p-sm">العناصر</th>
             </tr>
           </thead>
           <tbody>
             {data.data.map((order) => (
               <tr key={order.id}>
                 <td className="border-b border-border p-sm">{order.id}</td>
-                <td className="border-b border-border p-sm">{order.status}</td>
+                <td className="border-b border-border p-sm">{order.status === 'paid' ? 'مدفوع' : order.status === 'failed' ? 'فشل' : 'قيد الانتظار'}</td>
                 <td className="border-b border-border p-sm">
                   {Number(order.total).toFixed(2)}
                 </td>

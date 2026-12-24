@@ -116,7 +116,7 @@ function parseErrorPayload(text: string): ApiError {
 
   return {
     code: 'INTERNAL_ERROR',
-    message: 'The server returned an unreadable error response.',
+    message: 'أعاد الخادم استجابة خطأ غير قابلة للقراءة.',
     errors: null,
   }
 }
@@ -157,7 +157,7 @@ async function request<T>(
   try {
     return JSON.parse(responseText) as T
   } catch {
-    throw new Error('The server returned an invalid JSON response.')
+    throw new Error('أعاد الخادم استجابة JSON غير صالحة.')
   }
 }
 
@@ -171,7 +171,7 @@ function queryString(params: PaginationQuery): string {
 }
 
 export function getErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : 'An unexpected error occurred.'
+  return error instanceof Error ? error.message : 'حدث خطأ غير متوقع.'
 }
 
 export function register(body: RegisterRequestBody): Promise<AuthResponse> {
