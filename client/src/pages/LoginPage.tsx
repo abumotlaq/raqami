@@ -63,15 +63,17 @@ export function LoginPage() {
   }
 
   return (
-    <main className="space-y-md p-md">
-      <h1 className="text-heading">Login</h1>
-      {message ? <ErrorState message={message} /> : null}
-      <form className="grid gap-md" onSubmit={handleSubmit}>
-        <label className="grid gap-xs">
-          Email
+    <main className="raqami-shell grid flex-1 place-items-center px-4 py-14">
+      <section className="w-full max-w-md rounded-2xl border border-white/10 bg-[#17171c] p-6 shadow-[0_18px_40px_rgba(0,0,0,.32)] md:p-8">
+      <h1 className="text-[32px] font-semibold">Sign in</h1>
+      <p className="mt-2 text-sm text-muted">Welcome back to Raqami.</p>
+      {message ? <div className="mt-5"><ErrorState message={message} /></div> : null}
+      <form className="mt-7 grid gap-5" onSubmit={handleSubmit}>
+        <label className="grid gap-2 text-sm">
+          Email address
           <input
             autoComplete="email"
-            className="rounded-control border border-border bg-surface px-md py-sm"
+            className="rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
             name="email"
             type="email"
             required
@@ -82,11 +84,11 @@ export function LoginPage() {
           />
           <FieldErrorsList messages={fieldErrors?.email} />
         </label>
-        <label className="grid gap-xs">
+        <label className="grid gap-2 text-sm">
           Password
           <input
             autoComplete="current-password"
-            className="rounded-control border border-border bg-surface px-md py-sm"
+            className="rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
             name="password"
             type="password"
             required
@@ -101,15 +103,16 @@ export function LoginPage() {
           <FieldErrorsList messages={fieldErrors?.password} />
         </label>
         <button
-          className="rounded-control bg-primary px-md py-sm text-primary-foreground"
+          className="rounded-xl bg-brand px-5 py-3 text-sm font-semibold"
           type="submit"
         >
-          Log in
+          Sign in
         </button>
       </form>
-      <p>
-        <Link to="/register">Create an account</Link>
+      <p className="mt-6 text-center text-sm text-muted">
+        New to Raqami? <Link className="text-cyan" to="/register">Create an account</Link>
       </p>
+      </section>
     </main>
   )
 }

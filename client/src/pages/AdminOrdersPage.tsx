@@ -31,10 +31,11 @@ export function AdminOrdersPage() {
   }
   if (!data || data.data.length === 0) {
     return (
-      <main className="space-y-md p-md">
-        <h1 className="text-heading">Admin orders</h1>
-        <EmptyState title="No orders are available." />
-        <Link to="/admin/products">Manage products</Link>
+      <main className="raqami-shell mx-auto w-full max-w-6xl px-4 py-10 md:px-6">
+        <h1 className="text-[32px] font-semibold">Manage orders</h1>
+        <div className="mt-7">
+          <EmptyState title="No orders are available." />
+          <Link className="mt-4 inline-block text-sm text-cyan" to="/admin/products">Manage products</Link>
         {data ? (
           <Pagination
             meta={data.meta}
@@ -45,15 +46,16 @@ export function AdminOrdersPage() {
             }}
           />
         ) : null}
+        </div>
       </main>
     )
   }
 
   return (
-    <main className="space-y-md p-md">
-      <h1 className="text-heading">Admin orders</h1>
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
+    <main className="raqami-shell mx-auto w-full max-w-6xl px-4 py-10 md:px-6">
+      <h1 className="text-[32px] font-semibold">Manage orders</h1>
+      <div className="mt-7 overflow-x-auto rounded-2xl border border-white/10 bg-[#17171c]">
+        <table className="w-full min-w-[760px] border-collapse text-left">
           <thead>
             <tr>
               <th className="border-b border-border p-sm">Order</th>

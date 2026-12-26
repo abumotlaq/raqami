@@ -27,14 +27,14 @@ export function DownloadButton({ productId }: DownloadButtonProps) {
       downloadTab.location.href = link.url
     } catch (requestError: unknown) {
       downloadTab.close()
-      let message = 'تعذر تحميل ملف التنزيل.'
+      let message = 'Unable to prepare the download.'
       if (requestError instanceof ApiResponseError) {
         if (requestError.code === 'PRODUCT_NOT_PURCHASED') {
-          message = 'لا يمكنك تنزيل هذا المنتج لعدم شرائه.'
+          message = 'You cannot download this product because it has not been purchased.'
         } else if (requestError.code === 'FILE_NOT_AVAILABLE') {
-          message = 'الملف غير متاح حاليًا.'
+          message = 'The file is currently unavailable.'
         } else if (requestError.code === 'DOWNLOAD_LINK_INVALID') {
-          message = 'انتهت صلاحية رابط التنزيل. يرجى طلب رابط جديد.'
+          message = 'The download link has expired. Please request a new link.'
         } else {
           message = requestError.message
         }
@@ -47,7 +47,7 @@ export function DownloadButton({ productId }: DownloadButtonProps) {
 
   return (
     <div>
-      <button type="button" disabled={isLoading} onClick={handleDownload}>
+      <button className="w-full rounded-xl bg-brand px-4 py-3 text-sm font-semibold" type="button" disabled={isLoading} onClick={handleDownload}>
         {isLoading ? 'Preparing download' : 'Download'}
       </button>
       {error ? <ErrorState message={error} onRetry={handleDownload} /> : null}

@@ -27,10 +27,10 @@ export function Pagination({
   }
 
   return (
-    <nav aria-label="Pagination" className="flex flex-wrap items-center gap-md">
+    <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-3">
       <button
         type="button"
-        className="rounded-control border border-border bg-surface px-md py-sm"
+        className="rounded-xl border border-white/10 bg-[#17171c] px-4 py-2 text-sm disabled:opacity-40"
         disabled={meta.currentPage <= 1}
         onClick={() => onPageChange(meta.currentPage - 1)}
       >
@@ -41,17 +41,17 @@ export function Pagination({
       </span>
       <button
         type="button"
-        className="rounded-control border border-border bg-surface px-md py-sm"
+        className="rounded-xl border border-white/10 bg-[#17171c] px-4 py-2 text-sm disabled:opacity-40"
         disabled={meta.currentPage >= meta.lastPage}
         onClick={() => onPageChange(meta.currentPage + 1)}
       >
         Next
       </button>
-      <label className="flex items-center gap-sm">
-        Items per page
+      <label className="flex items-center gap-2 text-sm text-muted">
+        Per page
         <input
           aria-label="Items per page"
-          className="w-24 rounded-control border border-border bg-surface px-sm py-xs"
+          className="w-20 rounded-xl border border-white/10 bg-[#17171c] px-3 py-2 text-white"
           type="number"
           min={1}
           max={100}

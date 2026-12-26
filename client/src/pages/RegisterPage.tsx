@@ -54,15 +54,17 @@ export function RegisterPage() {
   }
 
   return (
-    <main className="space-y-md p-md">
-      <h1 className="text-heading">Create an account</h1>
-      {message ? <ErrorState message={message} /> : null}
-      <form className="grid gap-md" onSubmit={handleSubmit}>
-        <label className="grid gap-xs">
+    <main className="raqami-shell grid flex-1 place-items-center px-4 py-14">
+      <section className="w-full max-w-md rounded-2xl border border-white/10 bg-[#17171c] p-6 shadow-[0_18px_40px_rgba(0,0,0,.32)] md:p-8">
+      <h1 className="text-[32px] font-semibold">Create an account</h1>
+      <p className="mt-2 text-sm text-muted">Start building your Raqami library.</p>
+      {message ? <div className="mt-5"><ErrorState message={message} /></div> : null}
+      <form className="mt-7 grid gap-5" onSubmit={handleSubmit}>
+        <label className="grid gap-2 text-sm">
           Name
           <input
             autoComplete="name"
-            className="rounded-control border border-border bg-surface px-md py-sm"
+            className="rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
             name="name"
             required
             value={values.name}
@@ -72,11 +74,11 @@ export function RegisterPage() {
           />
           <FieldErrorsList messages={fieldErrors?.name} />
         </label>
-        <label className="grid gap-xs">
+        <label className="grid gap-2 text-sm">
           Email
           <input
             autoComplete="email"
-            className="rounded-control border border-border bg-surface px-md py-sm"
+            className="rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
             name="email"
             type="email"
             required
@@ -87,11 +89,11 @@ export function RegisterPage() {
           />
           <FieldErrorsList messages={fieldErrors?.email} />
         </label>
-        <label className="grid gap-xs">
+        <label className="grid gap-2 text-sm">
           Password
           <input
             autoComplete="new-password"
-            className="rounded-control border border-border bg-surface px-md py-sm"
+            className="rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
             name="password"
             type="password"
             minLength={8}
@@ -107,15 +109,16 @@ export function RegisterPage() {
           <FieldErrorsList messages={fieldErrors?.password} />
         </label>
         <button
-          className="rounded-control bg-primary px-md py-sm text-primary-foreground"
+          className="rounded-xl bg-brand px-5 py-3 text-sm font-semibold"
           type="submit"
         >
-          Register
+          Create account
         </button>
       </form>
-      <p>
-        <Link to="/login">Log in</Link>
+      <p className="mt-6 text-center text-sm text-muted">
+        Already have an account? <Link className="text-cyan" to="/login">Sign in</Link>
       </p>
+      </section>
     </main>
   )
 }

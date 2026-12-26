@@ -1,0 +1,27 @@
+@theme {
+  --color-ink: #121212;
+  --color-brand: #7c3aed;
+  --color-cyan: #00e5ff;
+  --color-muted: #d1d1d6;
+  --font-sans: Inter, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+@layer base {
+  html { direction: ltr; min-width: 320px; }
+  body {
+    margin: 0;
+    min-width: 360px;
+    background: #121212;
+    color: #fff;
+    font-family: Inter, "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+  button, input, select, textarea { font: inherit; }
+  :focus-visible { outline: 2px solid #00e5ff; outline-offset: 3px; }
+  ::selection { background: #7c3aed; color: #fff; }
+}
+
+.raqami-shell {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(124,58,237,.08), transparent 24rem),
+    #121212;
+}

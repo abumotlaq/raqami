@@ -8,9 +8,13 @@ function App() {
   return (
     <AuthProvider>
       <CartProvider>
-        <NavigationBar />
-        <AppRoutes />
-        <Footer />
+        <div className="app-shell">
+          <NavigationBar />
+          <main className="app-content">
+            <AppRoutes />
+          </main>
+          <Footer />
+        </div>
       </CartProvider>
     </AuthProvider>
   )

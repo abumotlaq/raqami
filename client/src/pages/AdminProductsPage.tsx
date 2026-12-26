@@ -124,8 +124,8 @@ export function AdminProductsPage() {
   }
 
   return (
-    <main className="space-y-md p-md">
-      <h1 className="text-heading">Admin products</h1>
+    <main className="raqami-shell mx-auto w-full max-w-6xl px-4 py-10 md:px-6">
+      <h1 className="text-[32px] font-semibold">Manage products</h1>
       {successMessage ? <p role="status">{successMessage}</p> : null}
       {operationError ? <ErrorState message={operationError} /> : null}
 

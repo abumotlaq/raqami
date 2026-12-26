@@ -29,7 +29,11 @@ export function AdminRoute() {
     )
   }
   if (user?.role !== 'admin') {
-    return <p role="alert">Access denied</p>
+    return (
+      <main className="raqami-shell grid flex-1 place-items-center px-4 py-16">
+        <p className="rounded-2xl border border-red-400/20 bg-red-500/10 px-6 py-4 text-red-100" role="alert">Access denied</p>
+      </main>
+    )
   }
 
   return <Outlet />
