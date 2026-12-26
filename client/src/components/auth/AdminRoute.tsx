@@ -1,3 +1,4 @@
+
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { Spinner } from '../ui/Spinner'
 import { ErrorState } from '../ui/ErrorState'
@@ -11,15 +12,18 @@ export function AdminRoute() {
     if (status === 'error') {
       return (
         <ErrorState
-          message={initializationError ?? 'تعذر التحقق من جلستك.'}
+          message={initializationError ?? 'Unable to verify your session.'}
           onRetry={retryInitialization}
         />
       )
     }
+
     return <Spinner />
   }
+
   if (!user) {
     const requestedPath = `${location.pathname}${location.search}${location.hash}`
+
     return (
       <Navigate
         to="/login"
@@ -28,8 +32,18 @@ export function AdminRoute() {
       />
     )
   }
-  if (user?.role !== 'admin') {
-    return <p role="alert">تم رفض الوصول</p>
+
+  if (user.role !== 'admin') {
+    return (
+      <main className="raqami-shell grid flex-1 place-items-center px-4 py-16">
+        <p
+          className="rounded-2xl border border-red-400/20 bg-red-500/10 px-6 py-4 text-red-100"
+          role="alert"
+        >
+          Access denied
+        </p>
+      </main>
+    )
   }
 
   return <Outlet />
