@@ -31,8 +31,11 @@ export function RegisterPage() {
   if (status !== 'ready') {
     if (status === 'error') {
       return (
-        <main className="raqami-shell grid flex-1 place-items-center px-4 py-14">
-          <div className="w-full max-w-md">
+        <main className="raqami-shell box-border flex w-screen min-w-0 flex-1 flex-col items-center justify-center px-4 py-14">
+          <div
+            className="box-border min-w-0 max-w-full"
+            style={{ width: 'min(28rem, calc(100vw - 2rem))' }}
+          >
             <ErrorState
               message={initializationError ?? 'Unable to verify your session.'}
               onRetry={retryInitialization}
@@ -43,7 +46,7 @@ export function RegisterPage() {
     }
 
     return (
-      <main className="raqami-shell grid flex-1 place-items-center px-4">
+      <main className="raqami-shell box-border flex w-screen min-w-0 flex-1 flex-col items-center justify-center px-4">
         <Spinner label="Checking your session..." />
       </main>
     )
@@ -70,8 +73,11 @@ export function RegisterPage() {
   }
 
   return (
-    <main className="raqami-shell grid flex-1 place-items-center px-4 py-14">
-      <section className="w-full max-w-md rounded-2xl border border-white/10 bg-[#17171c] p-6 shadow-[0_18px_40px_rgba(0,0,0,.32)] md:p-8">
+    <main className="raqami-shell box-border flex w-screen min-w-0 flex-1 flex-col items-center justify-center px-4 py-14">
+      <section
+        className="box-border min-w-0 max-w-full rounded-2xl border border-white/10 bg-[#17171c] p-6 shadow-[0_18px_40px_rgba(0,0,0,.32)] md:p-8"
+        style={{ width: 'min(28rem, calc(100vw - 2rem))' }}
+      >
         <h1 className="text-[32px] font-semibold">
           Create an account
         </h1>
@@ -92,7 +98,7 @@ export function RegisterPage() {
 
             <input
               autoComplete="name"
-              className="rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
+              className="w-full min-w-0 rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
               name="name"
               required
               value={values.name}
@@ -112,7 +118,7 @@ export function RegisterPage() {
 
             <input
               autoComplete="email"
-              className="rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
+              className="w-full min-w-0 rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
               name="email"
               type="email"
               required
@@ -133,7 +139,7 @@ export function RegisterPage() {
 
             <input
               autoComplete="new-password"
-              className="rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
+              className="w-full min-w-0 rounded-xl border border-white/10 bg-[#101015] px-4 py-3 text-white"
               name="password"
               type="password"
               minLength={8}
@@ -151,7 +157,7 @@ export function RegisterPage() {
           </label>
 
           <button
-            className="rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+            className="w-full rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
             type="submit"
           >
             Create account

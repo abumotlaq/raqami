@@ -1,12 +1,15 @@
+
 import { Link } from 'react-router-dom'
 
 const footerLinkClass =
-  'block min-w-0 text-sm leading-6 text-muted [overflow-wrap:normal] [word-break:normal] [white-space:normal] transition-colors hover:text-white'
+  'block w-fit text-sm leading-6 text-muted [overflow-wrap:normal] [word-break:normal] [white-space:normal] transition-colors hover:text-white'
 
 export function SiteFooter() {
   return (
     <footer className="mt-auto w-full shrink-0 border-t border-white/10 bg-[#0d0d0f]">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-x-10 gap-y-9 px-4 py-10 sm:grid-cols-2 xl:grid-cols-4 lg:px-6">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-x-10 gap-y-9 px-4 py-10 sm:grid-cols-2 xl:grid-cols-[1.5fr_1fr_1fr_1fr] lg:px-6">
+
+        {/* Brand */}
         <div className="min-w-0">
           <Link
             to="/"
@@ -15,16 +18,19 @@ export function SiteFooter() {
           >
             Raqami
           </Link>
-          <p className="mt-3 max-w-[35ch] text-sm leading-7 text-muted [overflow-wrap:normal] [word-break:normal] [white-space:normal]">
+
+          <p className="mt-3 max-w-[42ch] text-sm leading-7 text-muted [overflow-wrap:normal] [word-break:normal] [white-space:normal]">
             A curated digital marketplace for downloadable books, templates,
             code, and audio effects.
           </p>
         </div>
 
+        {/* Customer Support */}
         <div className="min-w-0">
-          <h2 className="mb-4 text-sm font-semibold text-cyan">
+          <h2 className="mb-4 whitespace-nowrap text-sm font-semibold text-cyan">
             Customer Support
           </h2>
+
           <ul className="grid gap-3">
             <li>
               <Link className={footerLinkClass} to="/orders">
@@ -37,15 +43,19 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <a className={footerLinkClass} href="mailto:support@raqami.com">
+              <a className={footerLinkClass} href="mailto:oabumotlaq@gmail.com">
                 Contact us
               </a>
             </li>
           </ul>
         </div>
 
+        {/* Explore */}
         <div className="min-w-0">
-          <h2 className="mb-4 text-sm font-semibold text-cyan">Explore</h2>
+          <h2 className="mb-4 text-sm font-semibold text-cyan">
+            Explore
+          </h2>
+
           <ul className="grid gap-3">
             <li>
               <Link className={footerLinkClass} to="/">
@@ -65,25 +75,31 @@ export function SiteFooter() {
           </ul>
         </div>
 
+        {/* Follow */}
         <div className="min-w-0">
-          <h2 className="mb-4 text-sm font-semibold text-cyan">Follow</h2>
+          <h2 className="mb-4 text-sm font-semibold text-cyan">
+            Follow
+          </h2>
+
           <div className="flex flex-wrap gap-2" aria-label="Social media links">
             <a
-              className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-xs text-white transition-colors hover:border-cyan/40 hover:text-cyan"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-xs text-white transition-colors hover:border-cyan/40 hover:text-cyan"
               href="#"
               aria-label="LinkedIn"
             >
               Li
             </a>
+
             <a
-              className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-xs text-white transition-colors hover:border-cyan/40 hover:text-cyan"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-xs text-white transition-colors hover:border-cyan/40 hover:text-cyan"
               href="#"
               aria-label="Instagram"
             >
               Ig
             </a>
+
             <a
-              className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-xs text-white transition-colors hover:border-cyan/40 hover:text-cyan"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-xs text-white transition-colors hover:border-cyan/40 hover:text-cyan"
               href="#"
               aria-label="X"
             >
@@ -93,6 +109,7 @@ export function SiteFooter() {
         </div>
       </div>
 
+      {/* Copyright */}
       <div className="w-full border-t border-white/5 px-4 py-4 text-center text-xs leading-5 text-white/45">
         Raqami © {new Date().getFullYear()} · All rights reserved
       </div>
