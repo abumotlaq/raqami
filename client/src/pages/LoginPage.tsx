@@ -42,8 +42,11 @@ export function LoginPage() {
   if (status !== 'ready') {
     if (status === 'error') {
       return (
-        <main className="raqami-shell grid flex-1 place-items-center px-4 py-14">
-          <div className="w-full max-w-md">
+        <main className="raqami-shell box-border flex w-screen min-w-0 flex-1 flex-col items-center justify-center px-4 py-14">
+          <div
+            className="box-border min-w-0 max-w-full"
+            style={{ width: 'min(28rem, calc(100vw - 2rem))' }}
+          >
             <ErrorState
               message={initializationError ?? 'Unable to verify your session.'}
               onRetry={retryInitialization}
@@ -54,7 +57,7 @@ export function LoginPage() {
     }
 
     return (
-      <main className="raqami-shell grid flex-1 place-items-center px-4">
+      <main className="raqami-shell box-border flex w-screen min-w-0 flex-1 flex-col items-center justify-center px-4">
         <Spinner label="Checking your session..." />
       </main>
     )
@@ -81,9 +84,14 @@ export function LoginPage() {
   }
 
   return (
-    <main className="raqami-shell grid flex-1 place-items-center px-4 py-14">
-      <section className="w-full max-w-md rounded-2xl border border-white/10 bg-[#17171c] p-6 shadow-[0_18px_40px_rgba(0,0,0,.32)] md:p-8">
-        <h1 className="text-[32px] font-semibold">Sign in</h1>
+    <main className="raqami-shell box-border flex w-screen min-w-0 flex-1 flex-col items-center justify-center px-4 py-14">
+      <section
+        className="box-border min-w-0 max-w-full rounded-2xl border border-white/10 bg-[#17171c] p-6 shadow-[0_18px_40px_rgba(0,0,0,.32)] md:p-8"
+        style={{ width: 'min(28rem, calc(100vw - 2rem))' }}
+      >
+        <h1 className="text-[32px] font-semibold">
+          Sign in
+        </h1>
 
         <p className="mt-2 text-sm text-muted">
           Welcome back to Raqami.
