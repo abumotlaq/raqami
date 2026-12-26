@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+
+import { useState } from 'react'
 import type { PaginationMeta } from '../../types/api'
 
 interface PaginationProps {
@@ -7,27 +8,53 @@ interface PaginationProps {
   onPerPageChange: (perPage: number) => void
 }
 
-export function Pagination({
-  meta,
-  onPageChange,
+interface PerPageInputProps {
+  perPage: number
+  onPerPageChange: (perPage: number) => void
+}
+
+function PerPageInput({
+  perPage,
   onPerPageChange,
-}: PaginationProps) {
-  const [perPage, setPerPage] = useState(String(meta.perPage))
+}: PerPageInputProps) {
+  const [value, setValue] = useState(String(perPage))
 
-  useEffect(() => {
-    setPerPage(String(meta.perPage))
-  }, [meta.perPage])
+  function updatePerPage(nextValue: string) {
+    setValue(nextValue)
 
-  function updatePerPage(value: string) {
-    setPerPage(value)
-    const parsed = Number(value)
+    const parsed = Number(nextValue)
+
     if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 100) {
       onPerPageChange(parsed)
     }
   }
 
   return (
-    <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-3">
+    <label className="flex items-center gap-2 text-sm text-muted">
+      Items per page
+      <input
+        aria-label="Items per page"
+        className="w-20 rounded-xl border border-white/10 bg-[#17171c] px-3 py-2 text-white"
+        type="number"
+        min={1}
+        max={100}
+        value={value}
+        onChange={(event) => updatePerPage(event.target.value)}
+      />
+    </label>
+  )
+}
+
+export function Pagination({
+  meta,
+  onPageChange,
+  onPerPageChange,
+}: PaginationProps) {
+  return (
+    <nav
+      aria-label="Pagination"
+      className="mt-8 flex flex-wrap items-center justify-center gap-3"
+    >
       <button
         type="button"
         className="rounded-xl border border-white/10 bg-[#17171c] px-4 py-2 text-sm disabled:opacity-40"
@@ -36,9 +63,11 @@ export function Pagination({
       >
         Previous
       </button>
-      <span>
+
+      <span className="text-sm text-muted">
         Page {meta.currentPage} of {meta.lastPage} ({meta.total} items)
       </span>
+
       <button
         type="button"
         className="rounded-xl border border-white/10 bg-[#17171c] px-4 py-2 text-sm disabled:opacity-40"
@@ -47,18 +76,12 @@ export function Pagination({
       >
         Next
       </button>
-      <label className="flex items-center gap-2 text-sm text-muted">
-        Per page
-        <input
-          aria-label="Items per page"
-          className="w-20 rounded-xl border border-white/10 bg-[#17171c] px-3 py-2 text-white"
-          type="number"
-          min={1}
-          max={100}
-          value={perPage}
-          onChange={(event) => updatePerPage(event.target.value)}
-        />
-      </label>
+
+      <PerPageInput
+        key={meta.perPage}
+        perPage={meta.perPage}
+        onPerPageChange={onPerPageChange}
+      />
     </nav>
   )
 }

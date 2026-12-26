@@ -46,7 +46,24 @@ app.use("/api/v1", api);
 app.get("/api/docs.json", (_req, res) => {
   res.json(openApiDocument);
 });
-app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApiDocument, { customSiteTitle: "Raqami API" }));
+app.use(
+  "/api/docs",
+  swaggerUi.serve,
+  swaggerUi.setup(openApiDocument, {
+    customSiteTitle: "توثيق واجهة رَقْمي",
+    customCss:
+      "html,body,.swagger-ui{direction:rtl;text-align:right}" +
+      ".swagger-ui .scheme-container,.swagger-ui .topbar{direction:ltr}" +
+      ".swagger-ui .parameters-col_description,.swagger-ui .parameter__name,.swagger-ui .response-col_description{text-align:right}",
+    customJs:
+      "document.documentElement.lang='ar';document.documentElement.dir='rtl';",
+    swaggerOptions: {
+      deepLinking: true,
+      docExpansion: "list",
+      defaultModelsExpandDepth: 1,
+    },
+  }),
+);
 
 app.use(notFound);
 app.use(errorHandler);
