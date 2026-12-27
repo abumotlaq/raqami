@@ -1,83 +1,175 @@
 # Raqami (رَقْمي)
 
-Raqami is a digital products store. It sells downloadable items only: ebooks, templates, code, and sound effects. There is no shipping and no physical product. After payment, the customer downloads the file immediately from their library.
+**A Digital Products Store**
 
-This is a graduation project built by a team of four. This repository contains both the frontend (`client/`) and the backend (`server/`).
+Raqami is a digital commerce platform designed for selling downloadable products, including ebooks, templates, source code, and sound effects.
+
+Unlike traditional e-commerce platforms, Raqami focuses exclusively on digital products. There is no physical inventory or shipping. Customers can access and download their purchased products directly from their personal library after completing a purchase.
+
+Raqami is a completed graduation project developed collaboratively by a team of four, featuring a React-based frontend and a Node.js backend.
+
+## Project Overview
+
+Raqami provides a platform for browsing digital products, managing shopping carts, purchasing products, and accessing purchased downloads.
+
+The system is organized into distinct frontend, backend, and database layers, with dedicated functionality for authentication, product management, order processing, and digital product delivery.
 
 ## Team
 
 | Member | Role |
 |---|---|
-| Osama Abdelwahab Abu Motlaq | Frontend developer |
-| Mousa Sameer Dababsh | Backend developer |
-| Yousef Harab | Backend developer |
-| Ahlam Ibrahim Saadat | UI/UX designer |
+| Osama Abdelwahab Abu Motlaq | Frontend Developer |
+| Mousa Sameer Dababsh | Backend Developer |
+| Yousef Harab | Backend Developer |
+| Ahlam Ibrahim Saadat | UI/UX Designer |
 
-## Tech stack
+## Tech Stack
 
-**Frontend (`client/`)**
-- React and TypeScript (strict mode)
-- Vite
-- Tailwind CSS v4 (`@tailwindcss/vite`), configured with theme tokens in `src/index.css`
-- React Router (`react-router-dom`)
-- React Context with `useReducer` for auth and cart state
+### Frontend — `client/`
 
-**Backend (`server/`)**
-- Node.js and Express.js
-- TypeScript
-- Drizzle ORM with PostgreSQL (`pg`)
-- Zod for request validation
-- JSON Web Tokens (`jsonwebtoken`) and `bcryptjs` for authentication
-- Multer for file uploads
-- Swagger UI (`swagger-ui-express`) for API documentation
+- **React** — Component-based user interface development.
+- **TypeScript** — Static typing and improved code reliability.
+- **Vite** — Development server and build tooling.
+- **Tailwind CSS v4** — Utility-first styling with centralized theme tokens.
+- **React Router** — Client-side routing.
+- **React Context + useReducer** — Authentication and shopping cart state management.
 
-**Database and infrastructure**
-- PostgreSQL 17 running in Docker, defined in `server/docker-compose.yml`
+### Backend — `server/`
 
-**Tooling**
-- pnpm (version pinned by `packageManager` in each `package.json`)
-- Git and GitHub for version control and pull requests
-- Figma for interface design
+- **Node.js** — JavaScript runtime.
+- **Express.js** — HTTP server and API routing.
+- **TypeScript** — Type-safe backend development.
+- **Drizzle ORM** — Database queries and schema management.
+- **PostgreSQL** — Relational database.
+- **Zod** — Request validation.
+- **JWT (jsonwebtoken)** — Token-based authentication.
+- **bcryptjs** — Password hashing.
+- **Multer** — File upload handling.
+- **Swagger UI** — Interactive API documentation.
 
-## Repository layout
+### Database & Infrastructure
 
-```
+- **PostgreSQL 17** — Relational data storage.
+- **Docker & Docker Compose** — Local database infrastructure.
+
+### Development Tools
+
+- **pnpm** — Package management.
+- **Git & GitHub** — Version control and collaborative development.
+- **Figma** — UI/UX design and interface prototyping.
+
+## Architecture
+
+The project follows a layered architecture that separates frontend responsibilities, API access, business logic, and data persistence.
+
+The main architectural layers include:
+
+1. **Storefront Client** — User interfaces, routing, authentication state, and shopping cart management.
+2. **API and Access** — HTTP application, account routes, and authentication checks.
+3. **Commerce Services** — Product browsing, cart operations, order processing, administration, and digital downloads.
+4. **Persistence and Files** — Database connectivity, response serialization, and private product files.
+5. **Database** — PostgreSQL data storage and schema management.
+
+This separation helps organize application responsibilities and maintain clear boundaries between different parts of the system.
+
+## Repository Structure
+
+```text
 raqami/
-├── client/   React frontend
-└── server/   Express backend, database schema, and migrations
+├── client/                 # React frontend
+│   ├── src/
+│   └── ...
+│
+├── server/                 # Express backend
+│   ├── src/
+│   ├── migrations/
+│   ├── docker-compose.yml
+│   └── README.md
+│
+└── README.md
 ```
 
-## Running the frontend
+## Getting Started
 
-Prerequisites: Node.js and pnpm.
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js
+- pnpm
+- Docker Desktop or Docker Engine (for the backend database)
+
+### Frontend Setup
+
+Navigate to the client directory:
 
 ```bash
 cd client
+```
+
+Install dependencies:
+
+```bash
 pnpm install
-pnpm dev
 ```
 
-Open http://localhost:5173.
+Configure the backend API URL.
 
-The frontend reads the backend address from `client/.env.local`:
+Create `client/.env.local` using `client/.env.example` as a reference:
 
-```
+```env
 VITE_API_URL=http://localhost:3000/api/v1
 ```
 
-Use the address the backend team gives you. Copy `client/.env.example` to `client/.env.local` and fill in the value. Never commit `.env.local`.
+Use the API address provided by the backend configuration.
 
-## Running the backend
+Start the development server:
 
-See [server/README.md](server/README.md) for the full setup: Docker, environment variables, migrations, and seeding.
+```bash
+pnpm dev
+```
 
-## API documentation
+The frontend will be available at:
 
-- The API contract and frontend specification are in the approved project report.
-- With the backend running, Swagger UI is available at http://localhost:3000/api/docs.
+http://localhost:5173
 
-## Development rules
+### Backend Setup
 
-- Do not commit directly to `main`. Create a branch from the latest `main`, then open a pull request.
-- Each pull request needs a review from another team member before merging.
-- Never commit secrets: no `.env` files, passwords, tokens, or keys.
+For complete backend installation and configuration instructions, including:
+
+- Docker and PostgreSQL setup.
+- Environment variables.
+- Database migrations.
+- Database seeding.
+
+See the backend documentation:
+
+[server/README.md](server/README.md)
+
+## API Documentation
+
+The backend provides interactive API documentation through Swagger UI.
+
+With the backend running, access:
+
+http://localhost:3000/api/docs
+
+The approved graduation project report contains the API contract and frontend specifications.
+
+## Development & Collaboration
+
+The project was developed collaboratively using Git and GitHub.
+
+The team followed a pull-request-based workflow to organize changes and review contributions.
+
+Security practices include keeping environment variables and sensitive credentials out of version control.
+
+## Project Status
+
+**Completed — Graduation Project**
+
+Raqami was developed as a collaborative graduation project by a team of four, bringing together frontend development, backend engineering, database integration, and UI/UX design.
+
+---
+
+**Built with React, TypeScript, Node.js, Express, and PostgreSQL.**
