@@ -1,18 +1,61 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useProducts } from '../../client/src/hooks/useProducts'
-import { Spinner } from '../../client/src/components/ui/Spinner'
-import { ErrorState } from '../../client/src/components/ui/ErrorState'
-import { EmptyState } from '../../client/src/components/ui/EmptyState'
-import { Pagination } from '../../client/src/components/ui/Pagination'
+import { useProducts } from '../../src/hooks/useProducts'
+import { Spinner } from '../../src/components/ui/Spinner'
+import { ErrorState } from '../../src/components/ui/ErrorState'
+import { EmptyState } from '../../src/components/ui/EmptyState'
+import { Pagination } from '../../src/components/ui/Pagination'
 import { getCategoryLabel } from '../components/categoryLabels'
 
 const categories = [
-  { label: 'E-books', apiValue: 'كتب إلكترونية', mark: 'EB' },
-  { label: 'Design Templates', apiValue: 'قوالب تصميم', mark: 'DT' },
-  { label: 'Code & Scripts', apiValue: 'أكواد برمجية', mark: 'CS' },
-  { label: 'Sound Effects', apiValue: 'مؤثرات صوتية', mark: 'FX' },
-]
+  { label: 'E-books', apiValue: 'كتب إلكترونية', icon: 'book' },
+  { label: 'Design Templates', apiValue: 'قوالب تصميم', icon: 'design' },
+  { label: 'Code & Scripts', apiValue: 'أكواد برمجية', icon: 'code' },
+  { label: 'Sound Effects', apiValue: 'مؤثرات صوتية', icon: 'audio' },
+] as const
+
+type CategoryIconName = 'book' | 'design' | 'code' | 'audio'
+
+function CategoryIcon({ name }: { name: CategoryIconName }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-6 w-6"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.7"
+      viewBox="0 0 24 24"
+    >
+      {name === 'book' ? (
+        <>
+          <path d="M12 7v14" />
+          <path d="M3 18V5a1 1 0 0 1 1-1h4a4 4 0 0 1 4 4v13a4 4 0 0 0-4-4H4a1 1 0 0 0-1 1Z" />
+          <path d="M21 18V5a1 1 0 0 0-1-1h-4a4 4 0 0 0-4 4v13a4 4 0 0 1 4-4h4a1 1 0 0 1 1 1Z" />
+        </>
+      ) : null}
+      {name === 'design' ? (
+        <>
+          <path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.6-3.2 1.7 1.7 0 0 1 1.4-2.8H18a3 3 0 0 0 3-3c0-5-4-9-9-9Z" />
+          <circle cx="7.5" cy="10" r=".8" />
+          <circle cx="10" cy="6.5" r=".8" />
+          <circle cx="14" cy="6.5" r=".8" />
+        </>
+      ) : null}
+      {name === 'code' ? (
+        <>
+          <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
+        </>
+      ) : null}
+      {name === 'audio' ? (
+        <>
+          <path d="M4 10v4m4-8v12m4-16v20m4-15v10m4-7v4" />
+        </>
+      ) : null}
+    </svg>
+  )
+}
 
 interface ProductCardProps {
   product: {
@@ -171,7 +214,7 @@ export function HomePage() {
               aria-pressed={category === item.apiValue}
             >
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-cyan/20 bg-[#111217] text-sm font-semibold text-cyan">
-                {item.mark}
+                <CategoryIcon name={item.icon} />
               </span>
               <span className="mt-3 text-base font-medium">{item.label}</span>
             </button>

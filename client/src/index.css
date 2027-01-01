@@ -1,7 +1,7 @@
 
 @import "tailwindcss";
-@import "../../design/styles/design.css";
-@source "../../design";
+@import "../design/styles/design.css";
+@source "../design";
 
 @theme {
   /* Brand colors */

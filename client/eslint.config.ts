@@ -20,7 +20,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'design/**/*.tsx'],
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommended,
