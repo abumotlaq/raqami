@@ -12,41 +12,60 @@ export interface OrderResultResource {
   retry: () => void
 }
 
+interface OrderResultState {
+  requestKey: string
+  data: Order | null
+  status: DataStatus
+  error: string | null
+}
+
 export function useOrderResult(
   orderId: string,
 ): OrderResultResource {
   const [retryCount, setRetryCount] = useState(0)
-  const [data, setData] = useState<Order | null>(null)
-  const [status, setStatus] = useState<DataStatus>('loading')
-  const [error, setError] = useState<string | null>(null)
-  const [isPolling, setIsPolling] = useState(false)
+  const requestKey = JSON.stringify([orderId, retryCount])
+  const [resource, setResource] = useState<OrderResultState | null>(null)
+  const currentResource =
+    resource?.requestKey === requestKey ? resource : null
+  const data = currentResource?.data ?? null
+  const status = currentResource?.status ?? 'loading'
+  const error = currentResource?.error ?? null
+  const [pollingRequestKey, setPollingRequestKey] = useState<string | null>(
+    null,
+  )
+  const isPolling = pollingRequestKey === requestKey
   const { refreshCart } = useCart()
 
   useEffect(() => {
     let active = true
-    setStatus('loading')
-    setError(null)
 
     void getOrder(orderId)
       .then((order) => {
         if (!active) return
-        setData(order)
-        setStatus('success')
+        setResource({
+          requestKey,
+          data: order,
+          status: 'success',
+          error: null,
+        })
         if (order.status === 'paid') {
           void refreshCart().catch(() => undefined)
         }
       })
       .catch((requestError: unknown) => {
         if (!active) return
-        setData(null)
-        setError(getErrorMessage(requestError))
-        setStatus('error')
+        setResource({
+          requestKey,
+          data: null,
+          status: 'error',
+          error: getErrorMessage(requestError),
+        })
       })
 
     return () => {
       active = false
     }
-  }, [orderId, retryCount, refreshCart])
+  }, [orderId, requestKey, refreshCart])
 
   useEffect(() => {
     if (status !== 'success' || data?.status !== 'pending') return
@@ -58,13 +77,18 @@ export function useOrderResult(
     const poll = () => {
       if (!active || inFlight) return
       inFlight = true
-      setIsPolling(true)
+      setPollingRequestKey(requestKey)
       void getOrder(orderId)
         .then((order) => {
           if (!active) return
-          setData(order)
-          setError(null)
-          setIsPolling(false)
+          setResource((current) =>
+            current?.requestKey === requestKey
+              ? { ...current, data: order, error: null }
+              : current,
+          )
+          setPollingRequestKey((current) =>
+            current === requestKey ? null : current,
+          )
           inFlight = false
           if (order.status === 'paid') {
             void refreshCart().catch(() => undefined)
@@ -74,8 +98,14 @@ export function useOrderResult(
         })
         .catch((requestError: unknown) => {
           if (!active) return
-          setError(getErrorMessage(requestError))
-          setIsPolling(false)
+          setResource((current) =>
+            current?.requestKey === requestKey
+              ? { ...current, error: getErrorMessage(requestError) }
+              : current,
+          )
+          setPollingRequestKey((current) =>
+            current === requestKey ? null : current,
+          )
           inFlight = false
           timer = window.setTimeout(poll, 3000)
         })
@@ -87,7 +117,7 @@ export function useOrderResult(
       active = false
       if (timer !== null) window.clearTimeout(timer)
     }
-  }, [data?.status, orderId, refreshCart, status])
+  }, [data?.status, orderId, refreshCart, requestKey, status])
 
   const retry = useCallback(() => {
     setRetryCount((current) => current + 1)
