@@ -32,4 +32,11 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  // Providers and their context hooks intentionally share these files.
+  {
+    files: ['src/context/AuthContext.tsx', 'src/context/CartContext.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

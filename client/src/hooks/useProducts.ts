@@ -14,40 +14,59 @@ export interface UseProductsResult {
   retry: () => void
 }
 
+interface ProductsResourceState {
+  requestKey: string
+  data: Paginated<Product> | null
+  status: DataStatus
+  error: string | null
+}
+
 export function useProducts(params: ProductsQuery = {}): UseProductsResult {
   const { search, category, page, per_page } = params
   const [retryCount, setRetryCount] = useState(0)
-  const [data, setData] = useState<Paginated<Product> | null>(null)
-  const [status, setStatus] = useState<DataStatus>('loading')
-  const [error, setError] = useState<string | null>(null)
+  const requestKey = JSON.stringify([
+    search,
+    category,
+    page,
+    per_page,
+    retryCount,
+  ])
+  const [resource, setResource] = useState<ProductsResourceState | null>(null)
+  const currentResource =
+    resource?.requestKey === requestKey ? resource : null
 
   useEffect(() => {
     let active = true
-    setStatus('loading')
-    setError(null)
 
     void getProductsRequest({ search, category, page, per_page })
       .then((result) => {
         if (!active) return
-        setData(result)
-        setStatus('success')
+        setResource({
+          requestKey,
+          data: result,
+          status: 'success',
+          error: null,
+        })
       })
       .catch((requestError: unknown) => {
         if (!active) return
-        setData(null)
-        setError(getErrorMessage(requestError))
-        setStatus('error')
+        setResource({
+          requestKey,
+          data: null,
+          status: 'error',
+          error: getErrorMessage(requestError),
+        })
       })
 
     return () => {
       active = false
     }
-  }, [search, category, page, per_page, retryCount])
+  }, [search, category, page, per_page, requestKey])
 
   return {
-    data,
-    status,
-    error,
+    data: currentResource?.data ?? null,
+    status: currentResource?.status ?? 'loading',
+    error: currentResource?.error ?? null,
     retry: () => setRetryCount((current) => current + 1),
   }
 }

@@ -9,30 +9,47 @@ export interface ApiResource<T> {
   retry: () => void
 }
 
+interface ApiResourceState<T> {
+  load: () => Promise<T>
+  retryCount: number
+  data: T | null
+  status: DataStatus
+  error: string | null
+}
+
 export function useApiResource<T>(
   load: () => Promise<T>,
 ): ApiResource<T> {
   const [retryCount, setRetryCount] = useState(0)
-  const [data, setData] = useState<T | null>(null)
-  const [status, setStatus] = useState<DataStatus>('loading')
-  const [error, setError] = useState<string | null>(null)
+  const [resource, setResource] = useState<ApiResourceState<T> | null>(null)
+  const currentResource =
+    resource?.load === load && resource.retryCount === retryCount
+      ? resource
+      : null
 
   useEffect(() => {
     let active = true
-    setStatus('loading')
-    setError(null)
 
     void load()
       .then((result) => {
         if (!active) return
-        setData(result)
-        setStatus('success')
+        setResource({
+          load,
+          retryCount,
+          data: result,
+          status: 'success',
+          error: null,
+        })
       })
       .catch((requestError: unknown) => {
         if (!active) return
-        setData(null)
-        setError(getErrorMessage(requestError))
-        setStatus('error')
+        setResource({
+          load,
+          retryCount,
+          data: null,
+          status: 'error',
+          error: getErrorMessage(requestError),
+        })
       })
 
     return () => {
@@ -44,5 +61,10 @@ export function useApiResource<T>(
     setRetryCount((current) => current + 1)
   }, [])
 
-  return { data, status, error, retry }
+  return {
+    data: currentResource ? currentResource.data : null,
+    status: currentResource?.status ?? 'loading',
+    error: currentResource?.error ?? null,
+    retry,
+  }
 }
