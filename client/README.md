@@ -37,6 +37,7 @@ Open http://localhost:5173. The backend must be running for sign-in, products, c
 ## Structure
 
 ```
+design/  Storefront pages, layouts, and styles
 src/
 ├── components/   Shared UI and feature components
 ├── context/      AuthContext and CartContext

@@ -1,1 +1,1 @@
-export { HomePage } from '../../../design/pages/HomePage'
+export { HomePage } from '../../design/pages/HomePage'

@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import { useProduct } from '../hooks/useProduct'
 import { getErrorMessage } from '../services/api'
-import { getCategoryLabel } from '../../../design/components/categoryLabels'
+import { getCategoryLabel } from '../../design/components/categoryLabels'
 
 export function ProductDetailsPage() {
   const { id = '' } = useParams()

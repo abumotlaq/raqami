@@ -77,6 +77,7 @@ This separation helps organize application responsibilities and maintain clear b
 ```text
 raqami/
 ├── client/                 # React frontend
+│   ├── design/             # Storefront pages, layouts, and styles
 │   ├── src/
 │   └── ...
 │

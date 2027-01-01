@@ -1,2 +1,2 @@
 
-export { SiteFooter as Footer } from '../../../design/layouts/SiteFooter'
+export { SiteFooter as Footer } from '../../design/layouts/SiteFooter'
